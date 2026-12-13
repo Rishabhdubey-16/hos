@@ -1,105 +1,244 @@
+
 import json
 import os
 import uuid
 from datetime import datetime
 
-CAMPS_PATH = os.path.join(os.path.dirname(__file__), '..', 'static', 'data', 'camps.json')
+# --------------------------------------------------
+# CONFIGURATION
+# --------------------------------------------------
 
+# Define the location of the health camps JSON file
+CAMPS_PATH = os.path.join(
+    os.path.dirname(__file__),
+    '..',
+    'static',
+    'data',
+    'camps.json'
+)
+
+
+# --------------------------------------------------
+# DATA STORAGE FUNCTIONS
+# --------------------------------------------------
 
 def _load():
+    """Load health camp records from the JSON file."""
+
     if not os.path.exists(CAMPS_PATH):
         return {"camps": []}
-    with open(CAMPS_PATH, 'r', encoding='utf-8') as f:
-        return json.load(f)
+
+    try:
+        with open(CAMPS_PATH, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+
+        # Ensure the required data structure exists
+        if "camps" not in data:
+            data["camps"] = []
+
+        return data
+
+    except (json.JSONDecodeError, OSError) as error:
+        print(f"Error loading camp data: {error}")
+        return {"camps": []}
 
 
 def _save(data):
+    """Save updated health camp records into JSON storage."""
+
+    # Create the directory if it does not exist
     os.makedirs(os.path.dirname(CAMPS_PATH), exist_ok=True)
-    with open(CAMPS_PATH, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    try:
+        with open(CAMPS_PATH, 'w', encoding='utf-8') as f:
+            json.dump(
+                data,
+                f,
+                ensure_ascii=False,
+                indent=2
+            )
+    except OSError as error:
+        print(f"Error saving camp data: {error}")
+        raise
 
 
-def create_camp(village, location, date, time, services, asha_name, asha_phone):
+# --------------------------------------------------
+# HEALTH CAMP MANAGEMENT
+# --------------------------------------------------
+
+def create_camp(village, location, date, time, services,
+                asha_name, asha_phone):
+    """
+    Create a new health camp with basic information.
+
+    Each camp receives a unique ID and an empty
+    beneficiary registration list.
+    """
+
     data = _load()
+
     camp = {
         "id": str(uuid.uuid4())[:8],
         "village": village,
         "location": location,
         "date": date,
         "time": time,
-        "services": services,  # list of strings e.g. ["Vaccination", "BP Check", "ANC Checkup"]
+        "services": services,
         "asha_name": asha_name,
         "asha_phone": asha_phone,
         "created_at": datetime.utcnow().isoformat(),
-        "beneficiaries": [],  # list of {name, phone, registered_at, checked_in: bool, checked_in_at}
+        "beneficiaries": []
     }
+
+    # Add the newly created camp to the records
     data["camps"].append(camp)
+
     _save(data)
+
     return camp
 
 
 def list_camps(village=None):
+    """Retrieve all camps or filter them by village."""
+
     data = _load()
     camps = data["camps"]
+
+    # Apply village-based filtering when requested
     if village:
-        camps = [c for c in camps if village.lower() in c["village"].lower()]
-    # Only show upcoming/today camps first
+        camps = [
+            c for c in camps
+            if village.lower() in c["village"].lower()
+        ]
+
+    # Display camps in chronological order
     camps.sort(key=lambda c: c["date"])
+
     return camps
 
 
 def get_camp(camp_id):
+    """Find and return a camp using its unique ID."""
+
     data = _load()
-    for c in data["camps"]:
-        if c["id"] == camp_id:
-            return c
+
+    for camp in data["camps"]:
+        if camp["id"] == camp_id:
+            return camp
+
     return None
 
 
+# --------------------------------------------------
+# BENEFICIARY REGISTRATION
+# --------------------------------------------------
+
 def register_beneficiary(camp_id, name, phone):
+    """
+    Register a beneficiary for a selected health camp.
+
+    Duplicate registrations are prevented using
+    the beneficiary's phone number.
+    """
+
     data = _load()
-    for c in data["camps"]:
-        if c["id"] == camp_id:
-            # avoid duplicate registration by phone
-            existing = next((b for b in c["beneficiaries"] if b["phone"] == phone), None)
+
+    for camp in data["camps"]:
+
+        if camp["id"] == camp_id:
+
+            # Check whether the phone number is already registered
+            existing = next(
+                (
+                    b for b in camp["beneficiaries"]
+                    if b["phone"] == phone
+                ),
+                None
+            )
+
             if existing:
-                return c, existing
+                return camp, existing
+
+            # Create a new beneficiary record
             beneficiary = {
                 "id": str(uuid.uuid4())[:8],
                 "name": name,
                 "phone": phone,
                 "registered_at": datetime.utcnow().isoformat(),
                 "checked_in": False,
-                "checked_in_at": None,
+                "checked_in_at": None
             }
-            c["beneficiaries"].append(beneficiary)
+
+            camp["beneficiaries"].append(beneficiary)
+
             _save(data)
-            return c, beneficiary
+
+            return camp, beneficiary
+
     return None, None
 
 
+# --------------------------------------------------
+# ATTENDANCE MANAGEMENT
+# --------------------------------------------------
+
 def check_in_beneficiary(camp_id, beneficiary_id):
+    """Mark a registered beneficiary as attended."""
+
     data = _load()
-    for c in data["camps"]:
-        if c["id"] == camp_id:
-            for b in c["beneficiaries"]:
-                if b["id"] == beneficiary_id:
-                    b["checked_in"] = True
-                    b["checked_in_at"] = datetime.utcnow().isoformat()
+
+    for camp in data["camps"]:
+
+        if camp["id"] == camp_id:
+
+            for beneficiary in camp["beneficiaries"]:
+
+                if beneficiary["id"] == beneficiary_id:
+
+                    # Update attendance status and timestamp
+                    beneficiary["checked_in"] = True
+                    beneficiary["checked_in_at"] = (
+                        datetime.utcnow().isoformat()
+                    )
+
                     _save(data)
-                    return b
+
+                    return beneficiary
+
     return None
 
 
+# --------------------------------------------------
+# ATTENDANCE REPORTING
+# --------------------------------------------------
+
 def get_missed_beneficiaries(camp_id):
+    """Return beneficiaries who have not checked in."""
+
     camp = get_camp(camp_id)
+
     if not camp:
         return []
-    return [b for b in camp["beneficiaries"] if not b["checked_in"]]
+
+    missed = [
+        b for b in camp["beneficiaries"]
+        if not b["checked_in"]
+    ]
+
+    return missed
 
 
 def get_attended_beneficiaries(camp_id):
+    """Return beneficiaries who successfully checked in."""
+
     camp = get_camp(camp_id)
+
     if not camp:
         return []
-    return [b for b in camp["beneficiaries"] if b["checked_in"]]
+
+    attended = [
+        b for b in camp["beneficiaries"]
+        if b["checked_in"]
+    ]
+
+    return attended
