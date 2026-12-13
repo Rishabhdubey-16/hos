@@ -1,0 +1,607 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sunita’s Story: Health-E Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap">
+<style>
+:root{--night:#0a1422;--card:#111e30;--teal:#6ec6e0;--blue:#3b82f6;--red:#e0483f;--amber:#f2b441;--green:#5fd38a;--paper:#eaf1f8;--mist:#9fb3c8;
+--display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Mukta","Segoe UI",system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--paper);font-family:var(--body);overflow:hidden;display:grid;place-items:center;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.stage{position:relative;width:min(100%,calc((100vh - 80px) * 16 / 9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#17385a,#0e1c30 45%,var(--night));container-type:inline-size}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .9s;pointer-events:none}
+.scene.on{opacity:1}
+svg{position:absolute;inset:0;width:100%;height:100%}
+svg.s{position:static;width:auto;height:auto}
+.on>svg:first-of-type{animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.cap{position:absolute;left:0;right:0;bottom:5cqw;text-align:center;font-family:var(--display);font-weight:800;font-size:3.8cqw;line-height:1.1;text-wrap:balance;padding-inline:6cqw;text-shadow:0 .3cqw 1.2cqw rgba(0,0,0,.8)}
+.cap small{display:block;font-family:var(--body);font-weight:400;font-size:2cqw;color:var(--mist);margin-top:.8cqw}
+.on .cap{animation:rise .9s .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(2cqw)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.5)}60%{transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes fadein{to{opacity:1}}
+@keyframes sway{to{transform:rotate(6deg)}}
+.st{animation:tw 2.5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.on .moon{animation:sunup 3s ease-out both}
+@keyframes sunup{from{transform:translateY(80px)}}
+.on .walker{animation:walk 2.4s ease-out both}
+@keyframes walk{from{transform:translateX(-300px)}}
+.bob{animation:bob .5s ease-in-out 5 alternate}
+@keyframes bob{to{transform:translateY(-10px)}}
+.flick{animation:fl 2s ease-in-out infinite alternate}
+@keyframes fl{from{opacity:.6}to{opacity:1}}
+.name{position:absolute;left:54%;top:20%;font-family:var(--display);font-weight:800;font-size:7cqw;color:var(--teal);line-height:1}
+.name span{display:block;font-family:var(--body);font-weight:400;font-size:2.1cqw;color:var(--mist);letter-spacing:.3em;text-transform:uppercase}
+.on .name{animation:rise 1s 1.2s both}
+.dim{position:absolute;inset:0;background:#050a12;opacity:0}
+.on .dim{animation:dim 5s 1s forwards}
+@keyframes dim{to{opacity:.35}}
+.q{font-family:var(--display);font-weight:800;fill:var(--amber);opacity:0}
+.on .q{animation:rise 1s 2s both,sway 2s 3s ease-in-out infinite alternate}
+.hand{transform-box:view-box;transform-origin:center;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.on .hb{stroke-dasharray:120;animation:hb 1.2s linear infinite}
+@keyframes hb{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+.sweat{animation:drip 2s ease-in infinite}
+@keyframes drip{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(30px)}}
+/* phone */
+.phone{position:absolute;top:4cqw;left:50%;translate:-50% 0;width:34cqw;background:#0d1828;border:.4cqw solid #28476b;border-radius:2.6cqw;padding:2cqw;box-shadow:0 1cqw 4cqw rgba(0,0,0,.55)}
+.ph-h{font-family:var(--display);font-weight:800;font-size:2cqw;color:var(--teal);margin-bottom:1cqw}
+.row{display:flex;justify-content:space-between;align-items:center;background:#16263b;border-radius:1cqw;padding:1.1cqw 1.6cqw;margin:.9cqw 0;font-size:1.8cqw;opacity:0}
+.on .row{animation:rise .5s calc(var(--d)) both}
+.row b{background:var(--red);color:#fff;border-radius:99px;padding:.1cqw 1.2cqw;font-size:1.5cqw;opacity:0}
+.on .row b{animation:pop .4s calc(var(--d) + .5s) both}
+.counter{position:absolute;right:6cqw;top:8cqw;background:var(--card);border:1px solid #28476b;border-radius:1.4cqw;padding:1.5cqw 2.2cqw;text-align:center;font-size:1.8cqw;color:var(--mist)}
+.counter b{display:block;font-family:var(--display);font-size:6cqw;color:var(--red);line-height:1}
+.siren1{animation:s1 .5s steps(1) infinite}.siren2{animation:s1 .5s steps(1) infinite reverse}
+@keyframes s1{50%{opacity:.1}}
+.tl{animation:fl .8s infinite alternate}
+.idle2{animation:idle 1.6s ease-in-out infinite alternate}
+@keyframes idle{to{transform:translateY(-3px)}}
+.dash{stroke-dasharray:30 30;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-60}}
+/* papers */
+.paper{position:absolute;top:8cqw;width:26cqw;background:var(--paper);color:#1d2b3a;border-radius:1.2cqw;padding:2cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.5);opacity:0}
+.paper h4{margin:0 0 1cqw;font-family:var(--display);font-size:2cqw;letter-spacing:.08em}
+.paper .ln{height:1cqw;background:#c5d0dc;border-radius:.5cqw;margin:1cqw 0}
+.paper .big{font-family:var(--display);font-weight:800;font-size:5cqw;color:var(--red);line-height:1.1}
+.paper .qq{font-family:var(--display);font-weight:800;font-size:9cqw;color:var(--amber);position:absolute;right:2cqw;top:-2.5cqw}
+.on .paper{animation:rise .8s var(--d) both}
+.paper .qq{opacity:0}.on .paper .qq{animation:pop .5s calc(var(--d) + .6s) both}
+/* quote */
+.quote{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3cqw;padding:0 8cqw;text-align:center}
+.quote p{margin:0;font-family:var(--display);font-weight:600;font-size:4cqw;line-height:1.15;color:var(--mist);text-wrap:balance}
+.quote p.big{font-weight:800;font-size:5.6cqw;color:var(--paper);opacity:0}
+.quote mark{background:none;color:var(--teal)}
+.on .quote p:first-child{animation:rise .9s .2s both}
+.on .quote p.big{animation:rise 1s 3s both}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-2%;right:-2%;top:55%;height:.45cqw;background:var(--red);transform:scaleX(0);transform-origin:left}
+.on .strike::after{animation:strike .6s 2s forwards}
+@keyframes strike{to{transform:scaleX(1)}}
+.glow{position:absolute;left:50%;top:50%;width:60cqw;height:60cqw;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(110,198,224,.25),transparent 65%);opacity:0}
+.on .glow{animation:fadein 2s 3s forwards}
+/* brand */
+.brand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;text-align:center}
+.brand h1{margin:0;font-family:var(--display);font-weight:800;font-size:9cqw;line-height:1}
+.brand h1 span{color:var(--teal)}
+.brand p{margin:0;font-size:2.5cqw;color:var(--mist)}
+.robot{width:12cqw;animation:bob 3s ease-in-out infinite alternate}
+.eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.on .brand h1{animation:rise 1s .9s both}.on .brand p{animation:rise 1s 1.6s both}
+.on .brand .robot{animation:pop 1s both,bob 3s 1s ease-in-out infinite alternate}
+.fly{position:absolute;width:.9cqw;height:.9cqw;border-radius:50%;background:var(--teal);opacity:0;animation:ff 5s ease-in-out infinite}
+@keyframes ff{50%{opacity:.9;transform:translate(3cqw,-4cqw)}}
+.chips{display:flex;flex-wrap:wrap;gap:1cqw;justify-content:center;max-width:80cqw;margin-top:1cqw}
+.chip{border:1px solid var(--teal);color:var(--teal);background:var(--card);border-radius:99px;padding:.6cqw 1.8cqw;font-size:2cqw;font-weight:600;opacity:0}
+.on .chip{animation:pop .5s calc(1.8s + var(--i)*.4s) both}
+/* chat */
+.msg{max-width:82%;padding:1.2cqw 1.6cqw;border-radius:1.6cqw;font-size:1.7cqw;line-height:1.3;opacity:0;margin:1cqw 0}
+.u{background:var(--teal);color:#06202b;margin-left:auto;border-bottom-right-radius:.4cqw}
+.bt{background:#1b2d45;border-bottom-left-radius:.4cqw}
+.on .u{animation:rise .6s .6s both}
+.on .bt{animation:rise .6s 3.6s both}
+.typing{display:flex;gap:.6cqw;background:#1b2d45;width:8cqw;padding:1.2cqw 1.6cqw;border-radius:1.6cqw;opacity:0;overflow:hidden}
+.on .typing{animation:typ 1.8s 1.8s both}
+@keyframes typ{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0;height:0;padding:0;margin:0}}
+.typing i{width:1cqw;height:1cqw;border-radius:50%;background:var(--mist);animation:dots .8s infinite alternate}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dots{to{transform:translateY(-.8cqw);opacity:.4}}
+.pills{display:flex;gap:1cqw;margin-top:1.4cqw}
+.pill{flex:1;text-align:center;padding:1cqw 0;border-radius:99px;border:1px solid #28476b;font-size:1.7cqw;color:var(--mist);opacity:0}
+.on .pill{animation:rise .5s 4.2s both}
+.on .pill.hot{animation:rise .5s 4.2s both,hot .6s 5s forwards}
+@keyframes hot{to{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.08)}}
+.fine{font-size:1.3cqw;color:var(--mist);margin-top:1.2cqw;text-align:center;opacity:.8}
+/* report */
+.rep{position:absolute;left:7cqw;top:7cqw;width:24cqw;overflow:hidden}
+.scan{position:absolute;left:0;right:0;top:0;height:.6cqw;background:var(--teal);box-shadow:0 0 2cqw 1cqw rgba(110,198,224,.7)}
+.on .scan{animation:scanY 1.6s 1s 2 ease-in-out both}
+@keyframes scanY{from{top:0}to{top:100%}}
+.bubs{position:absolute;left:37cqw;top:6.5cqw;width:56cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.bub{background:#16263b;border-left:.5cqw solid var(--teal);border-radius:1.2cqw;padding:1.4cqw 2cqw;font-size:2cqw;line-height:1.3;opacity:0}
+.bub b{color:var(--teal)}.bub.warn{border-color:var(--red)}.bub.warn b{color:var(--red)}
+.on .bub:nth-child(1){animation:rise .7s 2.4s both}.on .bub:nth-child(2){animation:rise .7s 3.6s both}.on .bub:nth-child(3){animation:rise .7s 4.8s both}
+/* sos */
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;text-align:center}
+.sosA{animation:none}.on .sosA{animation:fadeout .5s 3.9s forwards}
+@keyframes fadeout{to{opacity:0;visibility:hidden}}
+.sosB{opacity:0}.on .sosB{animation:fadein .6s 4.3s forwards}
+.sosB,.sosA{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;padding-bottom:6cqw}
+.sos-card{background:#fff;color:#16263b;border-radius:2cqw;padding:2.4cqw 4cqw;text-align:center;box-shadow:0 1cqw 4cqw rgba(0,0,0,.5)}
+.sos-card h3{margin:0;font-family:var(--display);font-size:3cqw}.sos-card p{margin:.5cqw 0 0;font-size:1.7cqw;color:#55677a}
+.ringbox{position:relative;width:15cqw;height:15cqw;margin:1.2cqw auto}
+.ringbox svg{position:absolute;inset:0}
+.ringbox circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ringbox .r1{stroke:#f1d9d6}.ringbox .r2{stroke:var(--red);stroke-dasharray:283;stroke-dashoffset:283;transform:rotate(-90deg);transform-origin:center}
+.on .ringbox .r2{animation:fillr 3s .8s linear forwards}
+@keyframes fillr{to{stroke-dashoffset:0}}
+.dig span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:8cqw;color:var(--red);opacity:0}
+.on .dig span{animation:cnt 1s both}
+.dig span:nth-child(1){animation-delay:.8s!important}.dig span:nth-child(2){animation-delay:1.8s!important}.dig span:nth-child(3){animation-delay:2.8s!important}
+@keyframes cnt{0%{opacity:1}95%{opacity:1}100%{opacity:0}}
+.cancel{background:#edf2f6;border-radius:1cqw;padding:1.2cqw 8cqw;font-weight:600;font-size:2cqw;color:#16263b}
+.wa{background:#1f3a2c;border-radius:1.4cqw;padding:1.4cqw 2cqw;font-size:2cqw;text-align:left;max-width:44cqw}
+.wa small{display:block;color:#79d79e;font-size:1.4cqw;text-align:right;margin-top:.5cqw}
+.chk{width:9cqw;height:9cqw;border-radius:50%;background:#183b2a;display:grid;place-items:center;font-size:5cqw;color:var(--green)}
+/* map */
+.mapbox{position:absolute;left:4cqw;top:3.5cqw;width:54cqw;aspect-ratio:3/2;border-radius:1.4cqw;overflow:hidden;border:1px solid #28476b;background:#0a1422}
+.mapbox svg{inset:0}
+.zone{animation:zp 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes zp{50%{transform:scale(1.25);opacity:.35}}
+.beds{position:absolute;left:62cqw;top:3.5cqw;width:34cqw;background:var(--card);border:1px solid #28476b;border-radius:1.4cqw;padding:2cqw}
+.beds h4{margin:0;font-family:var(--display);font-size:2.2cqw}.beds small{color:var(--mist);font-size:1.4cqw}
+.bd{display:flex;align-items:center;gap:1cqw;margin:1.3cqw 0;font-size:1.7cqw;opacity:0}
+.on .bd{animation:rise .5s calc(1.2s + var(--i)*.35s) both}
+.bd .n{width:11cqw;color:var(--mist)}.bd .bar2{flex:1;height:1.2cqw;background:#1f3149;border-radius:1cqw;overflow:hidden}
+.bd .bar2 i{display:block;height:100%;width:var(--w);border-radius:1cqw;background:var(--c)}
+.on .bd .bar2 i{animation:grow 1.2s calc(1.4s + var(--i)*.35s) both}
+@keyframes grow{from{width:0}}
+.bd b{width:3cqw;text-align:right}
+.btnd{margin-top:1.4cqw;text-align:center;background:var(--red);border-radius:1cqw;padding:1cqw;font-weight:700;font-size:1.7cqw}
+/* bill */
+.bill{position:absolute;left:6cqw;top:6cqw;width:52cqw;background:var(--card);border:1px solid #28476b;border-radius:1.6cqw;padding:2.4cqw 3cqw}
+.bill h4{margin:0 0 1cqw;font-family:var(--display);font-size:2.4cqw;color:var(--teal)}
+.bl{display:flex;justify-content:space-between;align-items:baseline;padding:1.1cqw 0;border-bottom:1px solid #1f3149;font-size:2cqw;opacity:0}
+.bl b{font-family:var(--display);font-size:3cqw}
+.bl.min b{color:var(--green)}.bl.res{border:0}.bl.res b{font-size:3.6cqw;color:var(--teal)}
+.on .bl:nth-of-type(1){animation:rise .6s .8s both}.on .bl:nth-of-type(2){animation:rise .6s 2.6s both}.on .bl:nth-of-type(3){animation:rise .6s 4.4s both}
+.bill .fine{text-align:left}
+.pr{position:absolute;right:6cqw;top:6cqw;width:28cqw;text-align:center}
+.pr svg.s{width:20cqw;height:20cqw}
+.pr circle{fill:none;stroke-width:10;stroke-linecap:round}
+.pr .a{stroke:#1f3149}.pr .b{stroke:var(--teal);stroke-dasharray:283;stroke-dashoffset:283;transform:rotate(-90deg);transform-origin:center}
+.on .pr .b{animation:fillp 2.4s 3s ease-out forwards}
+@keyframes fillp{to{stroke-dashoffset:47}}
+.pr .pv{position:absolute;left:0;right:0;top:6.5cqw;font-family:var(--display);font-weight:800;font-size:5cqw;color:var(--teal)}
+.pr p{margin:1cqw 0 0;font-size:1.8cqw;color:var(--mist)}
+.pr{opacity:0}.on .pr{animation:fadein 1s 2.8s forwards}
+/* schemes */
+.sch{position:absolute;top:6cqw;width:28cqw;background:var(--card);border:1px solid #28476b;border-radius:1.6cqw;padding:2.2cqw;text-align:center;opacity:0}
+.on .sch{animation:rise .8s var(--d) both}
+.sch .ic{font-size:5cqw;display:block}.sch h4{margin:.6cqw 0;font-family:var(--display);font-size:2.4cqw}
+.sch .v{font-family:var(--display);font-weight:800;font-size:4.2cqw;color:var(--green);line-height:1.1}
+.sch p{margin:.8cqw 0 0;font-size:1.7cqw;color:var(--mist)}
+.bell{display:inline-block;transform-origin:top center;animation:ring 1s 3s 4}
+@keyframes ring{25%{transform:rotate(18deg)}75%{transform:rotate(-18deg)}}
+/* honest */
+.lims{position:absolute;left:8cqw;right:8cqw;top:6cqw;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.lim{background:var(--card);border-left:.6cqw solid var(--amber);border-radius:1.2cqw;padding:2cqw;opacity:0}
+.lim h4{margin:0 0 .5cqw;font-family:var(--display);font-size:2.4cqw;color:var(--amber)}.lim p{margin:0;font-size:1.8cqw;color:var(--mist)}
+.on .lim{animation:rise .7s calc(.8s + var(--i)*.8s) both}
+/* village + city */
+.twin{position:absolute;top:6cqw;width:42cqw;background:var(--card);border:1px solid #28476b;border-radius:1.6cqw;padding:2cqw 2.4cqw;opacity:0}
+.on .twin{animation:rise .8s var(--d) both}
+.twin h4{margin:0 0 1cqw;font-family:var(--display);font-size:2.6cqw;color:var(--teal)}
+.tr{font-size:1.9cqw;margin:1cqw 0;color:var(--mist);opacity:0}
+.on .tr{animation:rise .5s calc(var(--d) + var(--i)*.5s + .6s) both}
+.tr.ok{color:var(--green);font-weight:600}
+.plus{position:absolute;left:46cqw;top:18cqw;width:8cqw;text-align:center;font-size:5cqw;opacity:0}
+.on .plus{animation:pop .6s 2.6s both}
+/* ending */
+.cmp{position:absolute;left:54cqw;top:5cqw;width:42cqw;background:var(--card);border:1px solid #28476b;border-radius:1.6cqw;padding:2cqw 2.6cqw}
+.cmp h4{margin:0 0 .8cqw;font-family:var(--display);font-size:2.6cqw;color:var(--green)}
+.cr{display:grid;grid-template-columns:1fr auto auto;gap:1.2cqw;align-items:center;font-size:2cqw;padding:1.1cqw 0;border-bottom:1px solid #1f3149;opacity:0}
+.on .cr{animation:rise .6s calc(1s + var(--i)*.9s) both}
+.cr .old{color:var(--mist);text-decoration:line-through;text-decoration-color:var(--red)}
+.cr .new{color:var(--green);font-weight:700;font-family:var(--display);font-size:2.4cqw}
+.adm{position:absolute;left:8cqw;top:6cqw;background:var(--green);color:#052a17;font-family:var(--display);font-weight:800;font-size:2.8cqw;padding:.8cqw 2.4cqw;border-radius:99px;opacity:0}
+.on .adm{animation:pop .6s 3.4s both}
+.drive{animation:drive 3s .4s ease-out both}
+@keyframes drive{from{transform:translateX(-900px)}}
+.glowc{animation:gc 1.6s ease-in-out infinite alternate}
+@keyframes gc{from{opacity:.5}to{opacity:1}}
+/* camera show-injury scene */
+.vf{position:absolute;left:5cqw;top:5cqw;width:42cqw;aspect-ratio:4/3;border-radius:1.6cqw;overflow:hidden;border:1px solid #28476b;background:#0d1a2b}
+.vf svg{inset:0}
+.live{position:absolute;left:1.4cqw;top:1.4cqw;background:rgba(0,0,0,.55);border-radius:99px;padding:.4cqw 1.4cqw;font-size:1.6cqw;font-weight:700;z-index:2}
+.live::before{content:"";display:inline-block;width:1cqw;height:1cqw;border-radius:50%;background:var(--red);margin-right:.8cqw;animation:fl .8s infinite alternate}
+.scan2{position:absolute;left:0;right:0;top:0;height:.5cqw;background:var(--teal);box-shadow:0 0 2cqw 1cqw rgba(110,198,224,.6);opacity:0}
+.on .scan2{animation:scanY 2s .8s 3 ease-in-out both}
+.chat2{position:absolute;left:52cqw;top:5cqw;width:43cqw;background:#0d1828;border:.4cqw solid #28476b;border-radius:2.2cqw;padding:2cqw}
+.m2{opacity:0}
+.on .m2{animation:rise .6s var(--d) both}
+.nxt{margin-top:1.4cqw;background:var(--teal);color:#06202b;text-align:center;border-radius:1cqw;padding:1cqw;font-weight:700;font-size:1.7cqw;opacity:0}
+.on .nxt{animation:pop .6s 7s both}
+/* subtitles + try */
+.sub{position:absolute;left:50%;bottom:1cqw;translate:-50% 0;max-width:84cqw;background:rgba(5,10,18,.82);padding:.7cqw 2cqw;border-radius:1cqw;font-size:1.7cqw;line-height:1.3;text-align:center;opacity:0;transition:opacity .3s;z-index:3;pointer-events:none}
+.stage.cc .sub{opacity:1}
+.stage.cc .cap{bottom:9cqw}
+.try{pointer-events:auto;margin-top:1.4cqw;background:var(--teal);color:#06202b;padding:1cqw 3cqw;border-radius:99px;font-weight:700;font-size:2.2cqw;text-decoration:none;opacity:0}
+.try[hidden]{display:none}
+.on .try{animation:rise .8s 5s both}
+/* controls */
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));transition:opacity .4s}
+body.idle .bar{opacity:0}
+.bar button,.start button{font:600 14px var(--body);color:var(--paper);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;cursor:pointer}
+.bar button:hover{background:rgba(255,255,255,.18)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dots{display:flex;gap:5px}
+.dots i{width:16px;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+.dots i.done,.dots i.cur{background:var(--teal)}
+.dots i.cur{animation:blinkd 1.2s infinite alternate}
+@keyframes blinkd{to{opacity:.4}}
+.start{position:fixed;inset:0;z-index:9;display:grid;place-content:center;gap:14px;text-align:center;background:rgba(10,20,34,.95);padding:20px}
+.start h2{margin:0;font-family:var(--display);font-size:clamp(28px,6vw,56px);color:var(--teal)}
+.start p{margin:0;color:var(--mist)}
+.start button{font-size:18px;padding:12px 26px;background:var(--teal);color:#06202b;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style></head><body>
+<div class="stage" id="stage">
+
+<!-- 0 MEET -->
+<section class="scene">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="#eaf1f8"><circle class="st" cx="150" cy="120" r="3"/><circle class="st" cx="420" cy="210" r="2.5" style="animation-delay:-1s"/><circle class="st" cx="700" cy="90" r="3" style="animation-delay:-2s"/><circle class="st" cx="980" cy="170" r="2.5" style="animation-delay:-.5s"/><circle class="st" cx="1450" cy="110" r="3" style="animation-delay:-1.5s"/><circle class="st" cx="1100" cy="60" r="2" style="animation-delay:-2.2s"/><circle class="st" cx="300" cy="60" r="2" style="animation-delay:-.8s"/></g>
+<circle class="moon" cx="1230" cy="250" r="80" fill="#f4ecc8" opacity=".92"/>
+<path d="M0 600 Q400 520 800 580 T1600 560 V900 H0Z" fill="#10263e"/>
+<path d="M0 700 Q500 650 900 700 T1600 690 V900 H0Z" fill="#0b1a2c"/>
+<g><rect x="1000" y="500" width="150" height="110" fill="#1b2f4a"/><path d="M985 500 L1075 440 L1165 500Z" fill="#26405e"/><rect class="flick" x="1050" y="535" width="40" height="45" fill="#f2b441"/>
+<rect x="1250" y="520" width="130" height="95" fill="#1b2f4a"/><path d="M1235 520 L1315 465 L1395 520Z" fill="#26405e"/><rect class="flick" x="1290" y="550" width="36" height="40" fill="#f2b441" style="animation-delay:-1s"/></g>
+<g class="walker"><g class="bob" transform="translate(470 420)">
+<ellipse cx="0" cy="300" rx="70" ry="12" fill="#000" opacity=".35"/>
+<rect x="-26" y="170" width="20" height="130" rx="8" fill="#c58a5c"/><rect x="6" y="170" width="20" height="130" rx="8" fill="#c58a5c"/>
+<path d="M-55 40 Q0 20 55 40 L70 200 H-70Z" fill="#3aa6b9"/>
+<path d="M-60 36 Q0 70 60 36 L60 60 Q0 100 -60 60Z" fill="#f2b441"/>
+<rect x="-12" y="20" width="24" height="30" fill="#b9794a"/><circle cy="-10" r="42" fill="#b9794a"/>
+<path d="M-44 -14 Q-40 -66 0 -62 Q40 -66 44 -14 Q30 -40 0 -40 Q-30 -40 -44 -14Z" fill="#1a1410"/>
+<path d="M38 -30 Q70 20 52 90" stroke="#1a1410" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M-26 14 Q0 30 26 14" stroke="#2b1b10" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="-15" cy="-8" r="4" fill="#2b1b10"/><circle cx="15" cy="-8" r="4" fill="#2b1b10"/>
+<path d="M55 50 L90 150" stroke="#b9794a" stroke-width="18" stroke-linecap="round"/><path d="M-55 50 L-80 150" stroke="#b9794a" stroke-width="18" stroke-linecap="round"/>
+</g></g></svg>
+<div class="name"><span>Meet</span>Sunita</div>
+<div class="cap">Sunita lives in a village, far from the city hospital.</div>
+</section>
+
+<!-- 1 MIDNIGHT -->
+<section class="scene">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1600" height="640" fill="#14263d"/><rect y="640" width="1600" height="260" fill="#0c1726"/>
+<rect x="1130" y="130" width="260" height="300" rx="10" fill="#0a1422" stroke="#2d4c70" stroke-width="12"/><circle cx="1290" cy="230" r="45" fill="#f4ecc8" opacity=".9"/>
+<circle cx="250" cy="200" r="90" fill="#0f1c2e" stroke="#2d4c70" stroke-width="10"/><line x1="250" y1="200" x2="250" y2="140" stroke="#eaf1f8" stroke-width="6" stroke-linecap="round"/><g class="hand" style="transform-origin:250px 200px"><line x1="250" y1="200" x2="250" y2="125" stroke="#6ec6e0" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="420" y="520" width="620" height="140" rx="20" fill="#4a3226"/><rect x="420" y="470" width="620" height="90" rx="20" fill="#3aa6b9"/><rect x="420" y="450" width="140" height="70" rx="30" fill="#eaf1f8"/>
+<circle cx="500" cy="430" r="44" fill="#9a5b34"/><path d="M458 420 Q500 380 542 420 Q520 405 500 405 Q480 405 458 420Z" fill="#d8d8d8"/>
+<circle class="sweat" cx="545" cy="410" r="7" fill="#6ec6e0"/><circle class="sweat" cx="456" cy="425" r="6" fill="#6ec6e0" style="animation-delay:-1s"/>
+<path d="M470 436 Q500 424 530 436" stroke="#2b1b10" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g transform="translate(1000 330)"><rect x="-120" y="-70" width="190" height="120" rx="12" fill="#0a1422" stroke="#2d4c70" stroke-width="6"/><polyline class="hb" points="-105,0 -70,0 -55,-35 -35,35 -15,0 5,0 20,-20 35,0 60,0" fill="none" stroke="#e0483f" stroke-width="5" stroke-linejoin="round"/></g>
+<g transform="translate(1180 360)"><ellipse cy="300" rx="70" ry="12" fill="#000" opacity=".3"/><rect x="-26" y="170" width="20" height="130" rx="8" fill="#c58a5c"/><rect x="6" y="170" width="20" height="130" rx="8" fill="#c58a5c"/><path d="M-55 40 Q0 20 55 40 L70 200 H-70Z" fill="#3aa6b9"/><path d="M-60 36 Q0 70 60 36 L60 60 Q0 100 -60 60Z" fill="#f2b441"/><circle cy="-10" r="42" fill="#b9794a"/><path d="M-44 -14 Q-40 -66 0 -62 Q40 -66 44 -14 Q30 -40 0 -40 Q-30 -40 -44 -14Z" fill="#1a1410"/><path d="M-22 22 Q0 10 22 22" stroke="#2b1b10" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-8" r="4" fill="#2b1b10"/><circle cx="15" cy="-8" r="4" fill="#2b1b10"/></g>
+<text class="q" x="1060" y="250" font-size="150">?</text><text class="q" x="1330" y="520" font-size="110" style="animation-delay:.5s">?</text>
+</svg>
+<div class="dim"></div>
+<div class="cap">At midnight, her father falls sick.<small>Fever and chest pain. Home, clinic, or hospital? She doesn’t know.</small></div>
+</section>
+
+<!-- 2 NO BED -->
+<section class="scene">
+<div class="phone"><div class="ph-h">📞 Calling hospitals…</div>
+<div class="row" style="--d:.7s"><span>Hospital A</span><b>NO BED</b></div>
+<div class="row" style="--d:1.6s"><span>Hospital B</span><b>FULL</b></div>
+<div class="row" style="--d:2.5s"><span>Hospital C</span><b>NO BED</b></div>
+<div class="row" style="--d:3.4s"><span>Hospital D</span><b>FULL</b></div>
+<div class="row" style="--d:4.3s"><span>Hospital E</span><b>NO BED</b></div></div>
+<div class="cap">Every hospital says the same thing: no bed.</div>
+</section>
+
+<!-- 3 TRAFFIC -->
+<section class="scene">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><g id="car"><rect x="0" y="-40" width="150" height="40" rx="12" fill="currentColor"/><rect x="25" y="-72" width="90" height="36" rx="10" fill="currentColor"/><circle cx="30" cy="0" r="14" fill="#05080e"/><circle cx="120" cy="0" r="14" fill="#05080e"/><circle class="tl" cx="144" cy="-24" r="7" fill="#e0483f"/></g></defs>
+<g fill="#0e1b2d"><rect x="40" y="260" width="160" height="320"/><rect x="230" y="320" width="130" height="260"/><rect x="400" y="220" width="190" height="360"/><rect x="640" y="340" width="150" height="240"/><rect x="1100" y="280" width="170" height="300"/><rect x="1320" y="230" width="200" height="350"/></g>
+<g fill="#f2b441" opacity=".6"><rect x="70" y="300" width="20" height="24"/><rect x="450" y="280" width="20" height="24"/><rect x="520" y="360" width="20" height="24"/><rect x="1150" y="340" width="20" height="24"/><rect x="1380" y="300" width="20" height="24"/></g>
+<rect y="580" width="1600" height="260" fill="#1a2433"/><line x1="0" y1="710" x2="1600" y2="710" stroke="#eaf1f8" stroke-width="5" class="dash" opacity=".5"/>
+<g><use class="idle2" href="#car" x="120" y="680" style="color:#5b6b84"/><use class="idle2" href="#car" x="320" y="680" style="color:#8a4a4a;animation-delay:-.5s"/><use class="idle2" href="#car" x="1150" y="680" style="color:#4a6a8a;animation-delay:-.8s"/><use class="idle2" href="#car" x="1350" y="680" style="color:#6a8a5a"/>
+<use class="idle2" href="#car" x="220" y="800" style="color:#7a6a4a"/><use class="idle2" href="#car" x="500" y="800" style="color:#5b6b84;animation-delay:-.3s"/><use class="idle2" href="#car" x="760" y="800" style="color:#8a4a6a"/><use class="idle2" href="#car" x="1020" y="800" style="color:#4a8a8a;animation-delay:-.6s"/></g>
+<g transform="translate(700 680)" class="idle2"><rect x="0" y="-80" width="230" height="80" rx="10" fill="#f3f6f9"/><rect x="0" y="-100" width="90" height="30" rx="8" fill="#f3f6f9"/><rect x="100" y="-60" width="22" height="46" fill="#e0483f"/><rect x="88" y="-48" width="46" height="22" fill="#e0483f"/><circle cx="40" cy="0" r="16" fill="#05080e"/><circle cx="190" cy="0" r="16" fill="#05080e"/><circle class="siren1" cx="30" cy="-110" r="16" fill="#e0483f"/><circle class="siren2" cx="62" cy="-110" r="16" fill="#3b82f6"/><circle class="siren1" cx="30" cy="-110" r="60" fill="#e0483f" opacity=".18"/></g>
+</svg>
+<div class="counter">stuck for<b><span id="mins">0</span></b>minutes</div>
+<div class="cap">The ambulance is stuck in traffic.<small>Nobody knows a faster road.</small></div>
+</section>
+
+<!-- 4 PAPERS -->
+<section class="scene">
+<div class="paper" style="left:5cqw;--d:.4s;rotate:-3deg"><h4>X-RAY REPORT</h4><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:55%"></div><div class="big" style="color:#55677a">???</div><span class="qq">?</span></div>
+<div class="paper" style="left:37cqw;--d:1.5s;rotate:2deg"><h4>HOSPITAL BILL</h4><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div><div class="big">₹ ?????</div><div class="ln" style="width:75%"></div><div class="ln" style="width:50%"></div><span class="qq">?</span></div>
+<div class="paper" style="left:69cqw;--d:2.6s;rotate:-2deg"><h4>GOVT SCHEME</h4><div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div><div class="big" style="color:#55677a;font-size:3.6cqw">Am I eligible?</div><div class="ln" style="width:70%"></div><div class="ln" style="width:45%"></div><span class="qq">?</span></div>
+<div class="cap">A report she can’t read. A bill she can’t predict.<small>And help she has never heard of.</small></div>
+</section>
+
+<!-- 5 QUOTE -->
+<section class="scene">
+<div class="glow"></div>
+<div class="quote"><p>Sunita didn’t struggle because she <span class="strike">didn’t care</span>.</p><p class="big">She struggled because she didn’t have <mark>information</mark>.</p></div>
+</section>
+
+<!-- 6 BRAND -->
+<section class="scene">
+<div class="fly" style="left:20%;top:60%"></div><div class="fly" style="left:75%;top:70%;animation-delay:-2s"></div><div class="fly" style="left:35%;top:25%;animation-delay:-3s"></div><div class="fly" style="left:62%;top:30%;animation-delay:-1s"></div>
+<div class="brand">
+<svg class="s robot" viewBox="0 0 120 130" fill="none" aria-hidden="true"><line x1="60" y1="4" x2="60" y2="20" stroke="#6ec6e0" stroke-width="3"/><circle cx="60" cy="5" r="5" fill="#6b7cf0"/><rect x="22" y="22" width="76" height="60" rx="22" fill="#0d1726" stroke="#6ec6e0" stroke-width="5"/><rect x="10" y="40" width="10" height="24" rx="5" fill="#6ec6e0"/><rect x="100" y="40" width="10" height="24" rx="5" fill="#6ec6e0"/><ellipse class="eye" cx="46" cy="48" rx="7" ry="9" fill="#7fe3ff"/><ellipse class="eye" cx="74" cy="48" rx="7" ry="9" fill="#7fe3ff"/><path d="M48 64 Q60 72 72 64" stroke="#7fe3ff" stroke-width="3" stroke-linecap="round"/><rect x="30" y="90" width="60" height="30" rx="14" fill="#0d1726" stroke="#6ec6e0" stroke-width="4"/><polyline points="40,105 50,105 55,96 62,114 68,105 80,105" stroke="#3b82f6" stroke-width="3" fill="none"/></svg>
+<h1>Health-E <span>Care</span></h1><p>Know when to seek help: in seconds, not hours.</p></div>
+</section>
+
+<!-- 7 SYMPTOM CHECK -->
+<section class="scene">
+<div class="phone"><div class="ph-h">🩺 Dr. Care</div>
+<div class="msg u">Baba ko seene mein dard aur bukhar hai</div>
+<div class="typing"><i></i><i></i><i></i></div>
+<div class="msg bt">This can be serious. Please call <b>108</b> now or go to a hospital. Don’t wait.</div>
+<div class="pills"><div class="pill">Home</div><div class="pill">Clinic</div><div class="pill hot">Hospital</div></div>
+<div class="fine">General guidance only, not a diagnosis.</div></div>
+<div class="cap" style="font-size:3.4cqw">Describe symptoms in your own language.<small>Get a clear answer: home, clinic or hospital.</small></div>
+</section>
+
+<!-- 8 REPORT -->
+<section class="scene">
+<div class="paper rep" style="opacity:1;--d:0s"><h4>REPORT / X-RAY</h4><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:50%"></div><div class="scan"></div></div>
+<div class="bubs">
+<div class="bub"><b>Samjhaya gaya:</b> Yeh report simple Hinglish mein explain ho gayi.</div>
+<div class="bub"><b>Doctor se poochein:</b> Kya yeh mere symptoms se related hai? Kya follow-up test chahiye?</div>
+<div class="bub warn"><b>Zaroori:</b> Seene mein dard ho to report ka intezaar na karein. 112 par call karein.</div></div>
+<div class="cap" style="font-size:3.4cqw">X-ray and lab reports in simple words.<small>Fewer visits, fewer extra tests, less money spent.</small></div>
+</section>
+
+<!-- 9 SOS -->
+<section class="scene">
+<div class="sosA"><div class="sos-card"><h3>Sending SOS in…</h3><p>Tap Cancel if this was accidental.</p>
+<div class="ringbox"><svg viewBox="0 0 100 100"><circle class="r1" cx="50" cy="50" r="45"/><circle class="r2" cx="50" cy="50" r="45"/></svg><div class="dig"><span>3</span><span>2</span><span>1</span></div></div>
+<div class="cancel">Cancel</div></div></div>
+<div class="sosB"><div class="chk">✓</div><div class="wa">📍 Sunita needs help. Live location attached.<small>Family · WhatsApp ✓✓</small></div></div>
+<div class="cap">One tap on SOS. A 3 second countdown.<small>Then her location reaches family on WhatsApp.</small></div>
+</section>
+
+<!-- 10 BED + ROUTE -->
+<section class="scene">
+<div class="mapbox"><svg viewBox="0 0 600 400" aria-hidden="true">
+<rect width="600" height="400" fill="#0a1422"/><g stroke="#16263b" stroke-width="3"><path d="M0 120H600M0 200H600M0 280H600M100 0V400M240 0V400M380 0V400M520 0V400"/></g>
+<circle class="zone" cx="240" cy="200" r="42" fill="#e0483f" opacity=".5"/><circle class="zone" cx="400" cy="120" r="32" fill="#f2b441" opacity=".5"/>
+<path d="M50 340 L50 200 L380 200 L380 120 L520 120" stroke="#e0483f" stroke-width="4" fill="none" opacity=".3"/>
+<path id="rt" class="dash" d="M50 340 L50 280 L170 280 L170 120 L520 120 L520 90" stroke="#6ec6e0" stroke-width="6" fill="none"/>
+<text x="20" y="372" fill="#9fb3c8" font-size="18">Sunita</text>
+<g><rect x="500" y="50" width="42" height="42" rx="8" fill="#e0483f"/><text x="512" y="80" fill="#fff" font-size="26" font-weight="800">H</text></g>
+<rect x="150" y="320" width="34" height="34" rx="7" fill="#e0483f" opacity=".7"/><text x="159" y="345" fill="#fff" font-size="20" font-weight="800">H</text>
+<g><text font-size="34" text-anchor="middle" dy="10">🚑</text><animateMotion id="amb" begin="indefinite" dur="6s" fill="freeze"><mpath href="#rt"/></animateMotion></g>
+</svg></div>
+<div class="beds"><h4>Nearest hospital</h4><small>Beds free right now (demo data)</small>
+<div class="bd" style="--i:0"><span class="n">General</span><span class="bar2"><i style="--w:75%;--c:#5fd38a"></i></span><b>12</b></div>
+<div class="bd" style="--i:1"><span class="n">Semi-Private</span><span class="bar2"><i style="--w:45%;--c:#5fd38a"></i></span><b>6</b></div>
+<div class="bd" style="--i:2"><span class="n">Private</span><span class="bar2"><i style="--w:35%;--c:#f2b441"></i></span><b>5</b></div>
+<div class="bd" style="--i:3"><span class="n">ICU</span><span class="bar2"><i style="--w:20%;--c:#e0483f"></i></span><b>4</b></div>
+<div class="btnd">🚑 Best route · Send to family</div></div>
+<div class="cap" style="font-size:3.4cqw">Free beds nearby. The ambulance’s best route.<small>Around traffic and crowded zones.</small></div>
+</section>
+
+<!-- 11 BILL -->
+<section class="scene">
+<div class="bill"><h4>Expected treatment bill</h4>
+<div class="bl"><span>Likely bill</span><b>₹<span data-to="30000" data-at="1000">0</span> – ₹<span data-to="75000" data-at="1000">0</span></b></div>
+<div class="bl min"><span>Insurance cover</span><b>− ₹<span data-to="20000" data-at="2800">0</span></b></div>
+<div class="bl res"><span>You may pay</span><b>₹<span data-to="10000" data-at="4600">0</span> – ₹<span data-to="55000" data-at="4600">0</span></b></div>
+<div class="fine">Example figures. A planning estimate, not a quotation.</div></div>
+<div class="pr"><div style="position:relative;display:inline-block"><svg class="s" viewBox="0 0 100 100"><circle class="a" cx="50" cy="50" r="45"/><circle class="b" cx="50" cy="50" r="45"/></svg><div class="pv"><span data-to="83.4" data-dec="1" data-at="3000">0</span>%</div></div><p>of real bills fell inside the predicted range in testing</p></div>
+<div class="cap" style="font-size:3.4cqw">Know the likely bill, minus insurance, before admission.</div>
+</section>
+
+<!-- 12 SCHEMES -->
+<section class="scene">
+<div class="sch" style="left:4cqw;--d:.5s"><span class="ic">🏛️</span><h4>Ayushman Bharat</h4><div class="v">₹5,00,000/yr</div><p>Free, cashless treatment for eligible families. Check your eligibility.</p></div>
+<div class="sch" style="left:36cqw;--d:1.5s"><span class="ic">💊</span><h4>Jan Aushadhi</h4><div class="v">50–90% off</div><p>Generic medicines at a fraction of branded prices.</p></div>
+<div class="sch" style="left:68cqw;--d:2.5s"><span class="ic bell">🔔</span><h4>Health Camps</h4><div class="v" style="font-size:3.2cqw">Polio · Deworming · Screening</div><p>Get an alert when a camp comes near your village.</p></div>
+<div class="cap" style="font-size:3.4cqw">Help she never knew about.<small>Government schemes and camps, in one place.</small></div>
+</section>
+
+<!-- 13 VILLAGE + CITY -->
+<section class="scene">
+<div class="twin" style="left:4cqw;--d:.4s"><h4>🌾 Sunita · Village</h4>
+<div class="tr" style="--i:0">Doctor is far away</div><div class="tr" style="--i:1">Needs guidance in her own language</div><div class="tr" style="--i:2">Doesn’t know the schemes and camps</div><div class="tr ok" style="--i:3">✓ Health-E Care helps</div></div>
+<div class="plus">🩺</div>
+<div class="twin" style="left:54cqw;--d:1.2s"><h4>🏙️ Rahul · City</h4>
+<div class="tr" style="--i:0">Hospitals full, beds hard to find</div><div class="tr" style="--i:1">Traffic everywhere</div><div class="tr" style="--i:2">Bill unclear, insurance confusing</div><div class="tr ok" style="--i:3">✓ Health-E Care helps</div></div>
+<div class="cap" style="font-size:3.4cqw">Not only for villages.<small>Gaon ho ya shehar. Hinglish, English, हिन्दी.</small></div>
+</section>
+
+<!-- 14 ENDING -->
+<section class="scene">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="#eaf1f8"><circle class="st" cx="150" cy="100" r="3"/><circle class="st" cx="480" cy="160" r="2.5" style="animation-delay:-1s"/><circle class="st" cx="760" cy="80" r="3" style="animation-delay:-2s"/></g>
+<rect y="660" width="1600" height="240" fill="#0c1726"/>
+<g transform="translate(110 250)"><rect width="500" height="410" fill="#1b2f4a"/><rect x="170" y="-60" width="160" height="70" rx="10" fill="#e0483f"/><text x="250" y="-8" fill="#fff" font-size="56" font-weight="800" text-anchor="middle">H</text>
+<g class="glowc"><rect x="215" y="120" width="70" height="200" rx="10" fill="#5fd38a"/><rect x="150" y="185" width="200" height="70" rx="10" fill="#5fd38a"/></g>
+<g fill="#f2b441" opacity=".7"><rect x="30" y="40" width="50" height="50"/><rect x="110" y="40" width="50" height="50"/><rect x="340" y="40" width="50" height="50"/><rect x="420" y="40" width="50" height="50"/><rect x="30" y="300" width="50" height="50"/><rect x="420" y="300" width="50" height="50"/></g></g>
+<g class="drive"><g transform="translate(330 720)"><rect x="0" y="-80" width="230" height="80" rx="10" fill="#f3f6f9"/><rect x="140" y="-100" width="90" height="30" rx="8" fill="#f3f6f9"/><rect x="100" y="-60" width="22" height="46" fill="#e0483f"/><rect x="88" y="-48" width="46" height="22" fill="#e0483f"/><circle cx="40" cy="0" r="16" fill="#05080e"/><circle cx="190" cy="0" r="16" fill="#05080e"/><circle class="siren1" cx="170" cy="-110" r="16" fill="#e0483f"/><circle class="siren2" cx="202" cy="-110" r="16" fill="#3b82f6"/></g></g>
+</svg>
+<div class="adm">✓ Bed ready</div>
+<div class="cmp"><h4>Same night. A different ending.</h4>
+<div class="cr" style="--i:0"><span class="old">Hours to find a bed</span><span>→</span><span class="new">Seconds</span></div>
+<div class="cr" style="--i:1"><span class="old">Stuck in traffic</span><span>→</span><span class="new">Best route</span></div>
+<div class="cr" style="--i:2"><span class="old">Family in the dark</span><span>→</span><span class="new">Told at once</span></div>
+<div class="cr" style="--i:3"><span class="old">Bill unknown</span><span>→</span><span class="new">Planned ahead</span></div></div>
+<div class="cap">Baba reaches in time.<small>Because Sunita knew what to do.</small></div>
+</section>
+
+<!-- 15 HONEST -->
+<section class="scene">
+<div class="lims">
+<div class="lim" style="--i:0"><h4>Demo for now</h4><p>Traffic and bed booking are simulated, not live.</p></div>
+<div class="lim" style="--i:1"><h4>Sample data</h4><p>The bill model learned from a sample dataset.</p></div>
+<div class="lim" style="--i:2"><h4>Planning figure</h4><p>Estimates can be off. It is not a quotation.</p></div>
+<div class="lim" style="--i:3"><h4>Not a diagnosis</h4><p>Always confirm with a qualified doctor.</p></div></div>
+<div class="cap">We are honest about the limits.</div>
+</section>
+
+<!-- 14 FINALE -->
+<section class="scene">
+<div class="fly" style="left:15%;top:60%"></div><div class="fly" style="left:80%;top:68%;animation-delay:-2s"></div><div class="fly" style="left:30%;top:22%;animation-delay:-3s"></div><div class="fly" style="left:68%;top:26%;animation-delay:-1s"></div>
+<div class="brand" style="gap:1cqw">
+<svg class="s robot" viewBox="0 0 120 130" fill="none" aria-hidden="true" style="width:9cqw"><line x1="60" y1="4" x2="60" y2="20" stroke="#6ec6e0" stroke-width="3"/><circle cx="60" cy="5" r="5" fill="#6b7cf0"/><rect x="22" y="22" width="76" height="60" rx="22" fill="#0d1726" stroke="#6ec6e0" stroke-width="5"/><rect x="10" y="40" width="10" height="24" rx="5" fill="#6ec6e0"/><rect x="100" y="40" width="10" height="24" rx="5" fill="#6ec6e0"/><ellipse class="eye" cx="46" cy="48" rx="7" ry="9" fill="#7fe3ff"/><ellipse class="eye" cx="74" cy="48" rx="7" ry="9" fill="#7fe3ff"/><path d="M48 64 Q60 72 72 64" stroke="#7fe3ff" stroke-width="3" stroke-linecap="round"/><rect x="30" y="90" width="60" height="30" rx="14" fill="#0d1726" stroke="#6ec6e0" stroke-width="4"/><polyline points="40,105 50,105 55,96 62,114 68,105 80,105" stroke="#3b82f6" stroke-width="3" fill="none"/></svg>
+<h1 style="font-size:7.5cqw">Health-E <span>Care</span></h1>
+<div class="chips"><span class="chip" style="--i:0">How serious it is</span><span class="chip" style="--i:1">Where the bed is</span><span class="chip" style="--i:2">Which road to take</span><span class="chip" style="--i:3">How much it costs</span><span class="chip" style="--i:4">Family told at once</span></div>
+<p style="margin-top:1cqw">Built for every Sunita in India. Emergency: 108 / 112</p><a class="try" id="try" hidden target="_blank" rel="noopener">Try the app →</a></div>
+</section>
+
+<!-- 17 CAMERA: show injury / illness to AI -->
+<section class="scene">
+<div class="vf"><div class="live">LIVE</div>
+<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#1b2f4a"/><rect y="230" width="400" height="70" fill="#142640"/>
+<path d="M50 300 Q60 205 170 195 Q280 205 290 300Z" fill="#3aa6b9"/>
+<rect x="150" y="150" width="40" height="48" fill="#9a5b34"/><circle cx="170" cy="120" r="46" fill="#9a5b34"/>
+<path d="M124 112 Q128 66 170 68 Q212 66 216 112 Q196 90 170 90 Q144 90 124 112Z" fill="#1a1410"/>
+<circle cx="154" cy="122" r="4" fill="#2b1b10"/><circle cx="186" cy="122" r="4" fill="#2b1b10"/><path d="M158 146 Q170 154 182 146" stroke="#2b1b10" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-18 290 230)"><rect x="272" y="70" width="38" height="165" rx="18" fill="#9a5b34"/><rect x="266" y="92" width="50" height="60" rx="10" fill="#f3f6f9"/><path d="M266 108 H316 M266 122 H316 M266 136 H316" stroke="#c5d0dc" stroke-width="3"/><circle cx="291" cy="80" r="13" fill="#c0392b" opacity=".85"/></g>
+<circle class="zone" cx="284" cy="115" r="40" fill="none" stroke="#6ec6e0" stroke-width="3"/>
+<path d="M20 50 V20 H50 M350 20 H380 V50 M380 250 V280 H350 M50 280 H20 V250" stroke="#6ec6e0" stroke-width="4" fill="none"/>
+</svg><div class="scan2"></div></div>
+<div class="chat2"><div class="ph-h">📷 Live camera chat</div>
+<div class="msg bt m2" style="--d:1.4s">Haath mein chot dikh rahi hai. Sujan hai? Dard kab se hai?</div>
+<div class="msg u m2" style="--d:3.4s">Kal gir gaya tha. Sujan hai.</div>
+<div class="msg bt m2" style="--d:5.2s">Tej dard ho to doctor ko dikhayein. Woh X-ray bol sakte hain.</div>
+<div class="fine">General guidance only, not a diagnosis.</div>
+<div class="nxt">📄 Got an X-ray? Upload the report next →</div></div>
+<div class="cap" style="font-size:3.4cqw">Show an injury or illness to the AI.<small>Live camera chat. General guidance, never a diagnosis.</small></div>
+</section>
+</div>
+
+<div class="bar" id="bar">
+<button id="prev" aria-label="Previous scene">◀</button><button id="play">Pause</button><div class="dots" id="dots"></div><button id="next" aria-label="Next scene">▶</button>
+<button data-go="0">Problem</button><button data-go="6">Solution</button><button data-go="15">Ending</button><button data-go="16">Limits</button><button id="restart">Restart</button><button id="cc" aria-pressed="false">CC</button><button id="voice" aria-pressed="true">🎙 Voice on</button><button id="music" aria-pressed="true">♪ Music on</button><button id="fs">Fullscreen</button>
+</div>
+<div class="start" id="start"><h2>Sunita’s Story</h2><p>A Health-E Care story. Best with sound on. Tap to begin.</p><button id="go">▶ Play with sound</button></div>
+
+<script>
+const $=id=>document.getElementById(id),scenes0=[...document.querySelectorAll('.scene')],dots=$('dots');
+/* play order (index = original position in the HTML): ambulance+bed, bill, camera, X-ray report, then the rest */
+const ORD=[0,1,2,3,4,5,6,10,11,17,8,7,9,12,13,14,15,16];
+const scenes=ORD.map(k=>scenes0[k]);
+const MIN=[5,7,6,6,7,6,6,8,8,8,8,8,8,8,9,6,0,9];
+const APP_URL=''; // paste your live app link here to show a "Try the app" button
+const NARR=[
+"Meet Sunita. She lives in a village, far from the nearest big hospital.",
+"At midnight, her father falls sick, with a fever and chest pain. Is it serious? Should he rest at home, see a clinic, or go to the hospital? Sunita doesn't know.",
+"She calls hospital after hospital. Every one says the same thing. No bed.",
+"The ambulance is on its way, but it is stuck in traffic. Nobody knows a faster road.",
+"Then come the papers. A report she cannot read. A bill she cannot predict. And government help she has never heard of.",
+"Sunita didn't struggle because she didn't care. She struggled because she didn't have information.",
+"This is Health-E Care. Know when to seek help, in seconds, not hours.",
+"And for a quick check, Doctor Care. Sunita describes the symptoms in her own language, and gets a clear answer: stay home, visit a clinic, or go to the hospital. This time, it says hospital now. Call one zero eight.",
+"Then the X-ray or lab report. She uploads it, and it is explained in simple Hinglish, with questions to ask the doctor. Fewer unnecessary visits, fewer extra tests, less money spent.",
+"One tap on S O S. After a three second countdown, with a cancel button in case of a mistake, her location goes to the family on WhatsApp.",
+"First, the nearest hospital with free beds, general, private, or I C U, and the ambulance's best route, around traffic and crowded zones.",
+"Before admission, she sees the likely bill, minus her insurance cover. In testing, eighty three percent of real bills fell inside the predicted range. It is a planning figure, not a quote.",
+"And help she never knew about. Ayushman Bharat cashless treatment, cheaper medicines at Jan Aushadhi, and alerts when a health camp comes near her village.",
+"And it is not only for villages. In the city, Rahul faces full hospitals, heavy traffic and unclear bills. Same app, same help, in Hinglish, English, or Hindi.",
+"Now, the same night again. Sunita knows how serious it is. She finds a bed in seconds, not hours. The ambulance takes the best route. Her family is told at once. Her father reaches the hospital in time, and he is safe.",
+"We are honest about the limits. Traffic and bed booking are demos for now. The bill model learned from sample data. And this is guidance, never a diagnosis. Always confirm with a doctor.",
+"Health-E Care. How serious it is. Where the bed is. Which road to take. How much it will cost. And family told at once. Built for every Sunita in India.",
+"Anyone can also show an injury or an illness to the AI on the live camera. It looks, asks the right questions, and gives general guidance. Never a diagnosis."];
+scenes.forEach(()=>dots.appendChild(document.createElement('i')));
+let cur=-1,paused=false,voiceOn=true,musicOn=true,gen=0,minOK=false,spOK=false,fx=[],raf=[],started=false;
+
+/* ---------- audio engine (generated live) ---------- */
+let ac,master,echo,sched,nextT=0,nextM=0,mi=4;
+const SA=130.81,BRIGHT=[1,9/8,5/4,3/2,5/3,2,9/4,5/2],SAD=[1,9/8,6/5,3/2,8/5,2,9/4,12/5];
+function initAudio(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+echo=ac.createDelay();echo.delayTime.value=.38;const fb=ac.createGain();fb.gain.value=.3;const eg=ac.createGain();eg.gain.value=.35;echo.connect(fb);fb.connect(echo);echo.connect(eg);eg.connect(master);nextT=nextM=ac.currentTime+.1}
+function env(f,t,dur,type,v,to,dest){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest||ac.destination);o.start(t);o.stop(t+dur+.05)}
+const sfx={
+chirp(){if(!ac)return;const t=ac.currentTime;[0,.14,.3].forEach((d,k)=>env(2600+k*300,t+d,.1,'sine',.05,3600))},
+plop(){if(!ac)return;env(320,ac.currentTime,.25,'sine',.22,90)},
+tick(){if(!ac)return;env(1200,ac.currentTime,.05,'square',.04)},
+beep(){if(!ac)return;env(880,ac.currentTime,.12,'sine',.08)},
+no(){if(!ac)return;const t=ac.currentTime;env(330,t,.18,'square',.05);env(247,t+.18,.3,'square',.05)},
+siren(){if(!ac)return;const t=ac.currentTime;env(650,t,.35,'sine',.06);env(850,t+.35,.35,'sine',.06)},
+sad(){if(!ac)return;const t=ac.currentTime;[392,349,311,262].forEach((f,k)=>env(f,t+k*.7,1.2,'triangle',.12,f*.97))},
+coin(){if(!ac)return;const t=ac.currentTime;env(1568,t,.5,'triangle',.12);env(2093,t+.09,.8,'triangle',.12)},
+whoosh(){if(!ac)return;const t=ac.currentTime,b=ac.createBuffer(1,ac.sampleRate*.7,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(2400,t+.6);g.gain.value=.06;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)},
+chime(){if(!ac)return;const t=ac.currentTime;[523,659,784,1047].forEach((f,k)=>env(f,t+k*.18,1.6,'sine',.12))},
+swell(){if(!ac)return;const t=ac.currentTime;[261,329,392].forEach(f=>env(f,t,3,'triangle',.06))}};
+function pluck(f,t,v){const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();o.type='triangle';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=900;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);o.connect(lp);lp.connect(g);g.connect(master);g.connect(echo);o.start(t);o.stop(t+3.3)}
+function flute(f,t,dur,v){const o=ac.createOscillator(),g=ac.createGain(),vib=ac.createOscillator(),vg=ac.createGain();o.type='sine';o.frequency.value=f;vib.frequency.value=5;vg.gain.value=f*.006;vib.connect(vg);vg.connect(o.frequency);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.35);g.gain.setValueAtTime(v,t+dur-.4);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(master);g.connect(echo);o.start(t);vib.start(t);o.stop(t+dur+.05);vib.stop(t+dur+.05)}
+function musicTick(){const now=ac.currentTime;
+while(nextT<now+.6){[SA*.75,SA,SA,SA/2].forEach((f,k)=>pluck(f,nextT+k*1.1,.16));nextT+=4.4}
+while(nextM<now+.6){const sad=cur>=1&&cur<=5,sc=sad?SAD:BRIGHT;
+if(Math.random()<.75){mi=Math.max(0,Math.min(sc.length-1,mi+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));const d=[1.2,1.8,2.4][Math.floor(Math.random()*3)];flute(SA*2*sc[mi],nextM,d,sad?.05:.065);nextM+=d}else nextM+=1.1}}
+function musicLevel(speaking){if(!ac)return;master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(musicOn?(speaking?.22:.55):0,ac.currentTime+.6)}
+function startMusic(){initAudio();ac.resume();if(!sched)sched=setInterval(()=>musicOn&&musicTick(),200);musicLevel(false)}
+
+/* ---------- narration ---------- */
+let voice=null;function pick(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en-IN/i.test(x.lang))||v.find(x=>/en/i.test(x.lang))||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function speak(text,g){if(!('speechSynthesis' in window)){spOK=true;return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.rate=.92;u.pitch=1;
+const done=()=>{if(g!==gen)return;spOK=true;musicLevel(false);tryNext(g)};u.onend=done;u.onerror=done;
+musicLevel(true);setTimeout(()=>speechSynthesis.speak(u),500);
+fx.push(setTimeout(done,text.length*95+3000))}
+
+/* ---------- scene engine ---------- */
+const at=(ms,fn)=>fx.push(setTimeout(fn,ms));
+function tryNext(g){if(g!==gen||paused||!minOK||!spOK||cur>=scenes.length-1)return;go(cur+1)}
+function countUp(el){const to=+el.dataset.to,d=+(el.dataset.dec||0),t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/1400),v=to*(1-Math.pow(1-p,3));el.textContent=d?v.toFixed(d):Math.round(v).toLocaleString('en-IN');if(p<1)raf.push(requestAnimationFrame(f))};raf.push(requestAnimationFrame(f))}
+function go(i){if(i<0||i>=scenes.length)return;gen++;const g=gen;
+fx.forEach(t=>{clearTimeout(t);clearInterval(t)});raf.forEach(cancelAnimationFrame);fx=[];raf=[];
+if('speechSynthesis' in window)speechSynthesis.cancel();
+scenes.forEach(s=>s.classList.remove('on'));const s=scenes[i];void s.offsetWidth;s.classList.add('on');cur=i;
+[...dots.children].forEach((d,k)=>d.className=k<i?'done':k===i?'cur':'');
+minOK=false;spOK=!voiceOn;at(MIN[ORD[i]]*1000,()=>{minOK=true;tryNext(g)});
+if(i===scenes.length-1)minOK=true;
+sub.textContent=NARR[ORD[i]];
+sfx.whoosh();
+if(voiceOn)speak(NARR[ORD[i]],g);else if(i===scenes.length-1)spOK=true;
+s.querySelectorAll('[data-to]').forEach(el=>{el.textContent='0';at(+el.dataset.at||0,()=>{countUp(el);sfx.coin()})});
+switch(ORD[i]){
+case 17:at(800,sfx.whoosh);[1300,3300,5100].forEach(t=>at(t,sfx.plop));at(7000,sfx.chime);break;
+case 0:[2000,2300,3500].forEach(t=>at(t,sfx.chirp));break;
+case 1:for(let t=800;t<6500;t+=1200)at(t,sfx.beep);at(1000,sfx.sad);break;
+case 2:[700,1600,2500,3400,4300].forEach(t=>at(t+500,sfx.no));break;
+case 3:{const el=$('mins');let m=0;el.textContent=0;const iv=setInterval(()=>{m++;el.textContent=m;if(m>=40)clearInterval(iv)},150);fx.push(iv);[300,1100,1900,2700,3500].forEach(t=>at(t,sfx.siren));break}
+case 4:[500,1600,2700].forEach(t=>at(t,sfx.plop));break;
+case 5:at(2000,sfx.tick);at(3000,sfx.swell);break;
+case 6:at(300,sfx.chime);break;
+case 7:at(700,sfx.plop);[2000,2300,2600,2900].forEach(t=>at(t,sfx.tick));at(3700,sfx.chime);at(5000,sfx.siren);break;
+case 8:at(1000,sfx.whoosh);at(2600,sfx.plop);at(3800,sfx.plop);at(5000,sfx.plop);break;
+case 9:[800,1800,2800].forEach(t=>at(t,sfx.beep));at(4300,sfx.chime);break;
+case 10:at(1400,sfx.plop);at(2000,sfx.plop);at(2600,sfx.plop);at(3000,()=>{const a=$('amb');a&&a.beginElement&&a.beginElement();sfx.siren()});at(3800,sfx.siren);break;
+case 11:break;
+case 12:[700,1700,2700].forEach(t=>at(t,sfx.chime));break;
+case 13:[800,1700,2600].forEach(t=>at(t,sfx.plop));at(3000,sfx.chime);break;
+case 14:at(300,sfx.siren);at(1000,sfx.siren);at(3400,sfx.chime);[1000,1900,2800,3700].forEach(t=>at(t,sfx.coin));break;
+case 15:[900,1700,2500,3300].forEach(t=>at(t,sfx.tick));break;
+case 16:at(400,sfx.chime);[2000,2400,2800,3200,3600].forEach(t=>at(t,sfx.plop));at(4500,sfx.swell);break}
+}
+function setPaused(p){paused=p;$('play').textContent=p?'Play':'Pause';if('speechSynthesis' in window)p?speechSynthesis.pause():speechSynthesis.resume();if(!p)tryNext(gen);document.querySelectorAll('.scene.on,.scene.on *').forEach(e=>e.style.animationPlayState=p?'paused':'')}
+$('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);$('restart').onclick=()=>{setPaused(false);go(0)};$('play').onclick=()=>setPaused(!paused);
+$('stage').onclick=()=>go(cur+1);
+$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent=voiceOn?'🎙 Voice on':'🎙 Voice off';$('voice').setAttribute('aria-pressed',voiceOn);if(voiceOn)go(cur);else{speechSynthesis.cancel();spOK=true;musicLevel(false);tryNext(gen)}};
+$('music').onclick=()=>{musicOn=!musicOn;$('music').textContent=musicOn?'♪ Music on':'♪ Music off';$('music').setAttribute('aria-pressed',musicOn);musicLevel('speechSynthesis' in window&&speechSynthesis.speaking)};
+addEventListener('keydown',e=>{if(!started)return;if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);else if(e.key==='p')setPaused(!paused);else if(e.key==='r')go(0);else if(e.key==='m')$('music').click();else if(e.key==='v')$('voice').click();else if(e.key==='c')$('cc').click()});
+const sub=document.createElement('div');sub.className='sub';$('stage').appendChild(sub);
+$('cc').onclick=()=>{const on=$('stage').classList.toggle('cc');$('cc').setAttribute('aria-pressed',on)};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.go)});
+if(APP_URL){const t=$('try');t.href=APP_URL;t.hidden=false;t.onclick=e=>e.stopPropagation()}
+let idle;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),2500)});
+$('go').onclick=()=>{$('start').remove();started=true;startMusic();go(0)};
+</script></body></html>
