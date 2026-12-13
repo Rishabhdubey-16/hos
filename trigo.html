@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Health Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f8fb; --bg2:#eaf1f8; --card:#ffffff; --card2:#f6f9fc; --line:#e3ebf2;
+  --ink:#0b1b27; --ink2:#4d6372; --ink3:#8296a4;
+  --brand:#0aa6c2; --brand2:#2f6bff; --brand-ink:#04222c;
+  --ok:#12a150; --bad:#d6403b; --bad-bg:#fdeceb; --warn-bg:#fff6e5; --warn-ink:#8a5a00;
+  --me:#0b1b27; --me-ink:#ffffff; --ai:#f0f5f9;
+  --shadow:0 1px 2px rgba(11,27,39,.05),0 8px 24px -8px rgba(11,27,39,.12);
+  --shadow-lg:0 2px 4px rgba(11,27,39,.04),0 24px 48px -16px rgba(11,27,39,.22);
+  --grad:linear-gradient(135deg,#0aa6c2,#2f6bff);
+  --r:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#070c14; --bg2:#0b1320; --card:#0f1826; --card2:#121d2d; --line:#1d2b3e;
+    --ink:#eaf2f8; --ink2:#9fb3c3; --ink3:#647a8c;
+    --brand:#35c8e0; --brand2:#6b93ff; --brand-ink:#021218;
+    --bad-bg:#2a1414; --warn-bg:#2a2210; --warn-ink:#f0c36a;
+    --me:#35c8e0; --me-ink:#021218; --ai:#16233a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -8px rgba(0,0,0,.5);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 24px 48px -16px rgba(0,0,0,.7);
+  }
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+body::before{width:520px;height:520px;background:radial-gradient(circle,rgba(10,166,194,.35),transparent 70%);top:-160px;left:-120px;animation:float 16s ease-in-out infinite alternate}
+body::after{width:560px;height:560px;background:radial-gradient(circle,rgba(47,107,255,.28),transparent 70%);bottom:-200px;right:-160px;animation:float 20s ease-in-out infinite alternate-reverse}
+@keyframes float{to{transform:translate(60px,40px) scale(1.1)}}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ── Header ── */
+header{position:sticky;top:0;z-index:20;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.head{max-width:920px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.back{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--ink2);text-decoration:none;border:1px solid var(--line);background:var(--card);transition:transform .15s,color .15s}
+.back:hover{transform:translateX(-2px);color:var(--ink)}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(10,166,194,.6);flex-shrink:0}
+.logo svg{width:22px;height:22px}
+.titles{flex:1;min-width:0}
+.titles h1{font:800 17px/1.2 'Manrope','Inter',sans-serif;letter-spacing:-.01em}
+.titles p{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secure{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);padding:6px 11px;border-radius:99px;white-space:nowrap}
+.secure i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+@media(max-width:560px){.secure span{display:none}.titles p{display:none}}
+
+.warn{background:var(--warn-bg);color:var(--warn-ink);font-size:12.5px;text-align:center;padding:9px 16px;border-bottom:1px solid color-mix(in srgb,var(--warn-ink) 18%,transparent)}
+
+/* ── Layout ── */
+main{max-width:920px;margin:auto;padding:28px 20px 56px}
+.hero{text-align:center;margin:8px 0 26px;animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
+.hero h2{font:800 clamp(26px,5vw,40px)/1.12 'Manrope','Inter',sans-serif;letter-spacing:-.03em}
+.hero h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--ink2);max-width:520px;margin:12px auto 0;font-size:15.5px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+
+.controls{display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:20px;flex-wrap:wrap;animation:up .6s .08s cubic-bezier(.2,.8,.2,1) backwards}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--shadow);min-width:min(100%,380px)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--grad);box-shadow:0 6px 16px -4px rgba(10,166,194,.55);transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
+.seg[data-i="1"] .thumb{transform:translateX(100%)}
+.tab{position:relative;z-index:1;border:0;background:none;padding:11px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:color .2s}
+.tab.on{color:#fff}
+.tab svg{width:17px;height:17px}
+.lang{appearance:none;-webkit-appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238296a4' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:14px;padding:12px 38px 12px 16px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-lg);animation:up .6s .14s cubic-bezier(.2,.8,.2,1) backwards}
+.stack{display:flex;flex-direction:column;gap:16px}
+.label-t{font:700 15px/1.3 'Inter',sans-serif}
+.label-s{font-size:13px;color:var(--ink2);margin-top:2px}
+
+/* ── Dropzone ── */
+.drop{position:relative;border:1.5px dashed color-mix(in srgb,var(--brand) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 6%,transparent),transparent);border-radius:16px;padding:34px 20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.drop:hover,.drop.over{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent);transform:translateY(-1px)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .ico{width:54px;height:54px;border-radius:16px;margin:0 auto 12px;display:grid;place-items:center;background:var(--grad);box-shadow:0 10px 24px -8px rgba(10,166,194,.65)}
+.drop .ico svg{width:26px;height:26px}
+.drop b{display:block;font-size:15px}
+.drop small{color:var(--ink2);font-size:12.5px}
+.chip{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;animation:up .35s backwards}
+.chip .fi{width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0;text-transform:uppercase}
+.chip .fn{flex:1;min-width:0}
+.chip .fn b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .fn span{font-size:12px;color:var(--ink3)}
+.x{border:0;background:none;width:32px;height:32px;border-radius:9px;color:var(--ink3);cursor:pointer;font-size:18px;line-height:1}
+.x:hover{background:var(--bad-bg);color:var(--bad)}
+
+/* ── Inputs / buttons ── */
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.field{flex:1;min-width:200px;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font-size:15px;transition:border-color .2s,box-shadow .2s,background .2s}
+.field::placeholder{color:var(--ink3)}
+.field:focus{outline:none;border-color:var(--brand);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 18px;font-weight:700;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s,background .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 24px -8px rgba(47,107,255,.6)}
+.btn.primary:hover{box-shadow:0 14px 30px -8px rgba(47,107,255,.7)}
+.btn.rec{background:var(--bad);border-color:transparent;color:#fff}
+.spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Results / chat ── */
+.log{display:flex;flex-direction:column;gap:14px;max-height:420px;overflow-y:auto;scroll-behavior:smooth;padding-right:4px}
+.log.free{max-height:none}
+.empty{text-align:center;color:var(--ink3);font-size:13.5px;padding:20px 10px}
+.m{display:flex;gap:10px;align-items:flex-end;animation:up .35s cubic-bezier(.2,.8,.2,1) backwards;max-width:100%}
+.m.me{flex-direction:row-reverse}
+.av{width:32px;height:32px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;font-size:12px;font-weight:800}
+.m.ai .av{background:var(--grad);box-shadow:0 6px 14px -4px rgba(10,166,194,.6)}
+.m.ai .av svg{width:17px;height:17px}
+.m.me .av{background:var(--card2);border:1px solid var(--line);color:var(--ink2)}
+.bubble{padding:12px 16px;border-radius:18px;line-height:1.6;font-size:15px;max-width:min(82%,640px);word-wrap:break-word;overflow-wrap:anywhere}
+.m.ai .bubble{background:var(--ai);border-bottom-left-radius:6px}
+.m.me .bubble{background:var(--me);color:var(--me-ink);border-bottom-right-radius:6px}
+.bubble.err{background:var(--bad-bg);color:var(--bad)}
+.bubble p+p,.bubble p+ul,.bubble p+ol,.bubble ul+p,.bubble ol+p,.bubble h4+p,.bubble h4+ul{margin-top:8px}
+.bubble ul,.bubble ol{padding-left:20px}
+.bubble li+li{margin-top:4px}
+.bubble h4{font:800 14px 'Manrope','Inter',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--brand);margin-top:12px}
+.bubble h4:first-child{margin-top:0}
+.dots{display:inline-flex;gap:5px;padding:5px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:bounce 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+
+.doc{border:1px solid var(--line);border-radius:18px;background:var(--card2);overflow:hidden;animation:up .4s backwards}
+.doc-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.doc-h .av{width:28px;height:28px;border-radius:9px;background:var(--grad);display:grid;place-items:center}
+.doc-h .av svg{width:15px;height:15px}
+.doc-h b{flex:1;font-size:14px}
+.doc-b{padding:18px 20px;font-size:15px;line-height:1.7}
+.doc-b.err{color:var(--bad);background:var(--bad-bg)}
+.doc-b p+p,.doc-b p+ul,.doc-b p+ol,.doc-b ul+p,.doc-b ol+p,.doc-b h4+p,.doc-b h4+ul,.doc-b h4+ol{margin-top:10px}
+.doc-b ul,.doc-b ol{padding-left:22px}
+.doc-b li+li{margin-top:5px}
+.doc-b h4{font:800 13.5px 'Manrope','Inter',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-top:18px}
+.doc-b h4:first-child{margin-top:0}
+.copy{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--ink3)}
+.skel{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--line) 40%,var(--card)),var(--line));background-size:200% 100%;animation:sh 1.3s linear infinite}
+.skel i:nth-child(1){width:92%}.skel i:nth-child(2){width:78%}.skel i:nth-child(3){width:86%}.skel i:nth-child(4){width:55%}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* ── Camera stage ── */
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#050a12;aspect-ratio:16/9;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8fa6b8;text-align:center;padding:20px;background:radial-gradient(circle at 50% 40%,rgba(10,166,194,.18),transparent 60%)}
+.ph svg{width:44px;height:44px;opacity:.8}
+.ph span{font-size:14px;max-width:300px}
+.badge{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;background:rgba(5,10,18,.62);backdrop-filter:blur(8px);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:6px 11px;border-radius:99px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--brand),transparent);box-shadow:0 0 18px var(--brand);top:0;animation:scan 3.4s ease-in-out infinite;opacity:.8}
+@keyframes scan{0%,100%{top:4%}50%{top:96%}}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools small{color:var(--ink3);font-size:12.5px;flex:1;min-width:180px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap}
+.sg{border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .15s}
+.sg:hover{border-color:var(--brand);color:var(--ink);background:color-mix(in srgb,var(--brand) 8%,transparent);transform:translateY(-1px)}
+.composer{display:flex;gap:10px;align-items:center;background:var(--card2);border:1.5px solid var(--line);border-radius:18px;padding:6px 6px 6px 16px;transition:border-color .2s,box-shadow .2s,background .2s}
+.composer:focus-within{border-color:var(--brand);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.composer input{flex:1;border:0;background:none;font-size:15px;padding:9px 0;min-width:0}
+.composer input:focus{outline:none}
+.composer input::placeholder{color:var(--ink3)}
+.send{width:44px;height:44px;border-radius:13px;padding:0}
+
+.foot{text-align:center;color:var(--ink3);font-size:12.5px;margin-top:24px}
+.foot b{color:var(--ink2)}
+.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.trust span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+
+/* ── Robots ── */
+.hero{position:relative}
+.botwrap{position:relative;width:150px;margin:0 auto 6px;display:flex;flex-direction:column;align-items:center}
+.bot{width:132px;height:auto;overflow:visible;animation:hover 4s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(10,166,194,.35))}
+@keyframes hover{50%{transform:translateY(-8px)}}
+.bot .shell{fill:var(--card);stroke:var(--brand);stroke-width:2.5}
+.bot .ear,.bot .arm{fill:var(--brand)}
+.bot .visor{fill:#08141d}
+.bot .eye{fill:#5ff0ff;transform-box:fill-box;transform-origin:center;animation:eyeblink 5s infinite}
+@keyframes eyeblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bot .mouth{fill:none;stroke:#5ff0ff;stroke-width:2.5;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+.bot .ant{fill:var(--brand2);transform-box:fill-box;transform-origin:center;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 6px var(--brand2));transform:scale(1.25)}}
+.bot .pulse{fill:none;stroke:url(#bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;animation:ecg 2.2s linear infinite}
+@keyframes ecg{from{stroke-dashoffset:80}to{stroke-dashoffset:-80}}
+.bot .wave{transform-box:fill-box;transform-origin:50% 8%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-28deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-24deg)}}
+#eyes{transition:transform .12s ease-out}
+.bot[data-s="think"] .ant{animation-duration:.5s}
+.bot[data-s="think"] #eyes{transform:translate(3px,-4px)!important}
+.bot[data-s="think"] .mouth{d:path("M54 67 L66 67")}
+.bot[data-s="talk"] .mouth{animation:talk .28s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.9)}}
+.say{position:absolute;top:-4px;left:calc(100% - 6px);white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);animation:pop .5s .6s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(8px)}}
+.mini{position:absolute;width:58px;height:58px;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(47,107,255,.3))}
+.mini .body{fill:var(--card);stroke:var(--brand);stroke-width:2.5}
+.mini .lens{fill:#08141d}
+.mini .dot{fill:#5ff0ff;animation:eyeblink 4s infinite;transform-box:fill-box;transform-origin:center}
+.mini .rot{stroke:var(--brand2);stroke-width:3;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:rotor .25s linear infinite}
+@keyframes rotor{50%{transform:scaleX(.25)}}
+.mini.m1{left:2%;top:6px;animation:fly1 7s ease-in-out infinite}
+.mini.m2{right:3%;top:34px;width:46px;height:46px;animation:fly2 9s ease-in-out infinite}
+.mini.m3{left:15%;bottom:-6px;width:38px;height:38px;animation:fly2 8s ease-in-out infinite reverse}
+@keyframes fly1{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(26px,-14px) rotate(6deg)}}
+@keyframes fly2{0%,100%{transform:translate(0,0) rotate(5deg)}50%{transform:translate(-24px,12px) rotate(-5deg)}}
+@media(max-width:700px){.mini,.say{display:none}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- <div class="head">
+    <a class="back" href="/" aria-label="Back" title="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></div>
+    <div class="titles"><h1>Health Assistant</h1><p>Understand reports and describe symptoms</p></div>
+    <div class="secure"><i></i><span>Private &amp; encrypted</span></div>
+  </div> -->
+</header>
+<!-- <div class="warn">⚠ AI information only, not a diagnosis. In an emergency call <b>112</b>. Files, camera snapshots and messages are sent to OpenAI.</div> -->
+
+<main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0aa6c2"/><stop offset="1" stop-color="#2f6bff"/></linearGradient>
+      <symbol id="drone" viewBox="0 0 60 60">
+        <line class="rot" x1="8" y1="12" x2="24" y2="12"/><line class="rot" x1="36" y1="12" x2="52" y2="12"/>
+        <path d="M16 12v6M44 12v6" stroke="var(--ink3)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle class="body" cx="30" cy="35" r="19"/><circle class="lens" cx="30" cy="35" r="11"/><circle class="dot" cx="30" cy="35" r="4.5"/>
+      </symbol>
+    </defs>
+  </svg>
+  <section class="hero">
+    <svg class="mini m1" aria-hidden="true"><use href="#drone"/></svg>
+    <svg class="mini m2" aria-hidden="true"><use href="#drone"/></svg>
+    <svg class="mini m3" aria-hidden="true"><use href="#drone"/></svg>
+    <div class="botwrap" id="botwrap">
+      <svg class="bot" id="bot" data-s="idle" viewBox="0 0 120 132" role="img" aria-label="Friendly health robot">
+        <line x1="60" y1="9" x2="60" y2="24" stroke="var(--ink3)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle class="ant" cx="60" cy="8" r="5"/>
+        <rect class="ear" x="9" y="43" width="11" height="22" rx="5.5"/><rect class="ear" x="100" y="43" width="11" height="22" rx="5.5"/>
+        <rect class="shell" x="19" y="23" width="82" height="64" rx="24"/>
+        <rect class="visor" x="29" y="34" width="62" height="40" rx="17"/>
+        <g id="eyes"><ellipse class="eye" cx="46" cy="52" rx="6.5" ry="8.5"/><ellipse class="eye" cx="74" cy="52" rx="6.5" ry="8.5"/></g>
+        <path class="mouth" d="M52 64 Q60 71 68 64"/>
+        <rect class="shell" x="33" y="91" width="54" height="34" rx="15"/>
+        <path class="pulse" d="M42 108h9l3.5-8 5.5 16 3.5-8h13"/>
+        <rect class="arm" x="22" y="95" width="9" height="24" rx="4.5"/>
+        <rect class="arm wave" x="89" y="95" width="9" height="24" rx="4.5"/>
+      </svg>
+      <div class="say">Namaste! Main aapka health robot hoon 👋</div>
+    </div>
+    <h2>Apni health ko <span>aasani se samjho</span></h2>
+    <p>Report upload karo ya camera par apni takleef dikhao. Simple bhasha mein jawab, kabhi bhi.</p>
+  </section>
+
+  <div class="controls">
+    <div class="seg" id="seg" data-i="0" role="tablist">
+      <span class="thumb"></span>
+      <button class="tab on" data-tab="report" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Upload report</button>
+      <button class="tab" data-tab="live" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg>Live camera chat</button>
+    </div>
+    <select id="lang" class="lang" aria-label="Language"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिन्दी</option></select>
+  </div>
+
+  <!-- ── REPORT ── -->
+  <section id="report" class="card stack">
+    <div>
+      <div class="label-t">X-ray report, lab report or hospital document</div>
+      <div class="label-s">PDF, JPG, PNG or WEBP, up to 10 MB. Hide your name and ID numbers if you can.</div>
+    </div>
+    <label class="drop" id="drop" for="file">
+      <input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png,.webp">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+      <b>Drop your file here, or tap to browse</b>
+      <small>Your report stays private. Explanation in seconds.</small>
+    </label>
+    <div id="fileChip" class="chip" hidden>
+      <div class="fi" id="fileExt">PDF</div>
+      <div class="fn"><b id="fileName"></b><span id="fileSize"></span></div>
+      <button class="x" id="fileX" type="button" aria-label="Remove file">✕</button>
+    </div>
+    <div class="row">
+      <input class="field" type="text" id="question" placeholder="Any question about it? (optional)">
+      <button class="btn primary" id="explain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span id="explainT">Explain</span></button>
+    </div>
+    <div id="reportOut" class="log free" aria-live="polite"></div>
+  </section>
+
+  <!-- ── LIVE ── -->
+  <section id="live" class="card stack" hidden>
+    <div class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <div class="ph" id="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg><span>Camera band hai. Start dabao aur apni takleef dikhao.</span></div>
+      <div class="badge" id="liveBadge" hidden><i></i>LIVE</div>
+      <div class="scan" id="scan" hidden></div>
+    </div>
+    <div class="tools">
+      <button class="btn primary" id="camBtn">Start camera</button>
+      <button class="btn" id="micBtn">🎤 Speak</button>
+      <button class="btn" id="ttsBtn" aria-pressed="true" title="Read answers aloud">🔊 Voice on</button>
+      <small>A snapshot goes with each message while the camera is on.</small>
+    </div>
+    <div id="log" class="log" aria-live="polite"><div class="empty" id="empty">Apni takleef likho ya bolo. Neeche se ek sujhav bhi chun sakte ho.</div></div>
+    <div class="sugg" id="sugg">
+      <button class="sg" type="button">Red itchy patch on my arm since 2 days</button>
+      <button class="sg" type="button">Sar dard aur halka bukhar hai</button>
+      <button class="sg" type="button">Is ghav ko kya karna chahiye?</button>
+    </div>
+    <div class="composer">
+      <input type="text" id="text" placeholder="e.g. Red itchy patch on my arm since 2 days" autocomplete="off">
+      <button class="btn primary send" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <div class="trust"><span>🔒 Private</span><span>⚡ Instant explanation</span><span>🇮🇳 Hinglish, English, हिन्दी</span></div>
+  <p class="foot">Health Assistant gives <b>general information</b> only. Always confirm with a qualified doctor.</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let stream = null, chat = [], rec = null, voiceOn = true;
+const SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1"/><circle cx="9" cy="14" r="1.1" fill="#fff"/><circle cx="15" cy="14" r="1.1" fill="#fff"/></svg>';
+
+/* ── Robot: eyes follow the pointer, and it reacts while the AI works ── */
+const bot = $('bot'), eyes = $('eyes');
+let botTimer = 0;
+function setBot(s, ms){
+  bot.dataset.s = s; clearTimeout(botTimer);
+  if(ms) botTimer = setTimeout(()=>bot.dataset.s = 'idle', ms);
+}
+addEventListener('pointermove', e=>{
+  if(bot.dataset.s === 'think') return;
+  const r = bot.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height*0.4;
+  const dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d/220);
+  eyes.style.transform = `translate(${dx/d*4.5*k}px, ${dy/d*3.5*k}px)`;
+});
+addEventListener('pointerleave', ()=> eyes.style.transform = '');
+bot.addEventListener('click', ()=>{ setBot('talk', 1400); document.querySelector('.say').textContent = 'Hello! Report upload karo ya apni takleef batao 🩺'; });
+
+/* ── Safe formatting: **bold**, bullets, headings. Built with DOM nodes, never innerHTML. ── */
+function inline(node, text){
+  text.split(/(\*\*[^*]+\*\*)/).forEach(part=>{
+    if(/^\*\*[^*]+\*\*$/.test(part)){ const b = document.createElement('strong'); b.textContent = part.slice(2,-2); node.appendChild(b); }
+    else if(part) node.appendChild(document.createTextNode(part));
+  });
+}
+function fmt(el, text){
+  el.replaceChildren();
+  let list = null;
+  for(const raw of String(text).split('\n')){
+    const line = raw.trimEnd();
+    const li = line.match(/^\s*(?:[-*•]|(\d+)[.)])\s+(.*)$/);
+    if(li){
+      const kind = li[1] ? 'ol' : 'ul';
+      if(!list || list.tagName.toLowerCase() !== kind){ list = document.createElement(kind); el.appendChild(list); }
+      const item = document.createElement('li'); inline(item, li[2]); list.appendChild(item);
+      continue;
+    }
+    list = null;
+    if(!line.trim()) continue;
+    const h = line.match(/^#{1,4}\s+(.*)$/);
+    const n = document.createElement(h ? 'h4' : 'p');
+    inline(n, h ? h[1] : line); el.appendChild(n);
+  }
+}
+
+/* ── Chat bubbles ── */
+function add(box, text, cls=''){
+  const row = document.createElement('div');
+  row.className = 'm ' + (cls === 'me' ? 'me' : 'ai');
+  const av = document.createElement('div'); av.className = 'av';
+  if(cls === 'me') av.textContent = 'You'; else av.innerHTML = SPARK;
+  const b = document.createElement('div'); b.className = 'bubble' + (cls === 'err' ? ' err' : '');
+  if(text === null) b.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+  else if(cls === 'me') b.textContent = text;
+  else fmt(b, text);
+  row.append(av, b); box.appendChild(row);
+  box.scrollTop = box.scrollHeight;
+  return b;
+}
+function setBubble(b, text, err){
+  b.classList.toggle('err', !!err);
+  if(err) b.textContent = text; else fmt(b, text);
+  const box = b.closest('.log'); if(box) box.scrollTop = box.scrollHeight;
+}
+
+/* ── Document result card ── */
+function docCard(out, state, text){
+  out.replaceChildren();
+  const card = document.createElement('div'); card.className = 'doc';
+  const head = document.createElement('div'); head.className = 'doc-h';
+  const av = document.createElement('div'); av.className = 'av'; av.innerHTML = SPARK;
+  const t = document.createElement('b'); t.textContent = state === 'err' ? 'Something went wrong' : state === 'wait' ? 'Reading your document…' : 'Your report, explained';
+  head.append(av, t);
+  const body = document.createElement('div');
+  if(state === 'wait'){ body.className = 'skel'; body.innerHTML = '<i></i><i></i><i></i><i></i>'; }
+  else if(state === 'err'){ body.className = 'doc-b err'; body.textContent = text; }
+  else {
+    body.className = 'doc-b'; fmt(body, text);
+    const c = document.createElement('button'); c.className = 'copy'; c.type = 'button'; c.textContent = 'Copy';
+    c.onclick = async ()=>{ try{ await navigator.clipboard.writeText(text); c.textContent = 'Copied ✓'; setTimeout(()=>c.textContent = 'Copy', 1600); }catch(e){ c.textContent = 'Copy failed'; } };
+    head.appendChild(c);
+  }
+  card.append(head, body); out.appendChild(card);
+  if(state !== 'wait') card.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+async function call(url, options){
+  const res = await fetch(url, options);
+  const data = await res.json().catch(()=>({error:`Server error ${res.status}`}));
+  if(!res.ok) throw new Error(data.error || `Server error ${res.status}`);
+  return data.answer;
+}
+
+/* ── Tabs ── */
+document.querySelectorAll('.tab').forEach(t=>t.onclick = ()=>{
+  document.querySelectorAll('.tab').forEach(x=>{ x.classList.toggle('on', x===t); x.setAttribute('aria-selected', x===t); });
+  $('seg').dataset.i = t.dataset.tab === 'live' ? 1 : 0;
+  $('report').hidden = t.dataset.tab !== 'report';
+  $('live').hidden = t.dataset.tab !== 'live';
+  if(t.dataset.tab !== 'live') stopCamera();
+});
+
+/* ── File picking + drag and drop ── */
+const MAX = 10*1024*1024, OK = /\.(pdf|jpe?g|png|webp)$/i;
+const size = n => n > 1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(n/1024))+' KB';
+function showFile(){
+  const f = $('file').files[0];
+  $('fileChip').hidden = !f;
+  if(!f) return;
+  $('fileName').textContent = f.name; $('fileSize').textContent = size(f.size);
+  $('fileExt').textContent = (f.name.split('.').pop() || 'file').slice(0,4);
+}
+$('file').onchange = showFile;
+$('fileX').onclick = ()=>{ $('file').value = ''; showFile(); };
+['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev, e=>{ e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev, e=>{ e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e=>{
+  const f = e.dataTransfer.files[0];
+  if(!f) return;
+  const dt = new DataTransfer(); dt.items.add(f); $('file').files = dt.files; showFile();
+});
+
+$('explain').onclick = async ()=>{
+  const f = $('file').files[0], out = $('reportOut');
+  if(!f) return docCard(out, 'err', 'Choose a file first.');
+  if(!OK.test(f.name)) return docCard(out, 'err', 'Please choose a PDF, JPG, PNG or WEBP file.');
+  if(f.size > MAX) return docCard(out, 'err', 'File is larger than 10 MB. Please choose a smaller one.');
+  const form = new FormData();
+  form.append('file', f); form.append('question', $('question').value); form.append('lang', $('lang').value);
+  $('explain').disabled = true;
+  $('explainT').innerHTML = '<span class="spin"></span>';
+  docCard(out, 'wait'); setBot('think');
+  try{ docCard(out, 'ok', await call('/api/medbot/report', {method:'POST', body:form})); setBot('talk', 3000); }
+  catch(e){ docCard(out, 'err', e.message); setBot('idle'); }
+  $('explain').disabled = false; $('explainT').textContent = 'Explain';
+};
+$('question').onkeydown = e=>{ if(e.key === 'Enter') $('explain').click(); };
+
+/* ── Camera ── */
+function camUI(on){
+  $('ph').hidden = on; $('liveBadge').hidden = !on; $('scan').hidden = !on;
+  $('camBtn').textContent = on ? 'Stop camera' : 'Start camera';
+  $('camBtn').classList.toggle('primary', !on);
+}
+function stopCamera(){
+  if(stream) stream.getTracks().forEach(t=>t.stop());
+  stream = null; $('video').srcObject = null; camUI(false);
+  speechSynthesis.cancel();
+}
+$('camBtn').onclick = async ()=>{
+  if(stream) return stopCamera();
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280}}, audio:false});
+    $('video').srcObject = stream; camUI(true);
+  }catch(e){ add($('log'), 'Camera not available. Allow camera access and open the page on localhost or https.', 'err'); $('empty')?.remove(); }
+};
+function snapshot(){
+  const v = $('video');
+  if(!stream || !v.videoWidth) return null;
+  const c = document.createElement('canvas'), scale = Math.min(1, 768 / v.videoWidth);
+  c.width = v.videoWidth*scale; c.height = v.videoHeight*scale;
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.8);
+}
+function speak(text){
+  if(!voiceOn) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/\*\*/g, ''));
+  u.lang = $('lang').value === 'hi' ? 'hi-IN' : 'en-IN';
+  speechSynthesis.speak(u);
+}
+$('ttsBtn').onclick = ()=>{
+  voiceOn = !voiceOn; if(!voiceOn) speechSynthesis.cancel();
+  $('ttsBtn').textContent = voiceOn ? '🔊 Voice on' : '🔇 Voice off';
+  $('ttsBtn').setAttribute('aria-pressed', voiceOn);
+};
+
+/* ── Live chat ── */
+async function send(){
+  const text = $('text').value.trim();
+  if(!text || $('send').disabled) return;
+  $('empty')?.remove(); $('sugg').hidden = true;
+  $('text').value = ''; $('send').disabled = true;
+  add($('log'), text, 'me');
+  const wait = add($('log'), null); setBot('think');
+  try{
+    const answer = await call('/api/medbot/live', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({text, history: chat, image: snapshot(), lang: $('lang').value})});
+    setBubble(wait, answer); setBot('talk', 3000);
+    chat.push({role:'user', content:text}, {role:'assistant', content:answer});
+    speak(answer);
+  }catch(e){ setBubble(wait, e.message, true); setBot('idle'); }
+  $('send').disabled = false; $('text').focus();
+}
+$('send').onclick = send;
+$('text').onkeydown = e=>{ if(e.key === 'Enter') send(); };
+document.querySelectorAll('.sg').forEach(b=>b.onclick = ()=>{ $('text').value = b.textContent; send(); });
+
+/* ── Voice input (works in Chrome and Edge) ── */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!SR){ $('micBtn').disabled = true; $('micBtn').textContent = 'Voice needs Chrome'; }
+$('micBtn').onclick = ()=>{
+  if(rec) return rec.stop();
+  speechSynthesis.cancel();
+  rec = new SR();
+  rec.lang = $('lang').value === 'en' ? 'en-IN' : 'hi-IN';
+  rec.onresult = e=>{ $('text').value = e.results[0][0].transcript; send(); };
+  rec.onend = ()=>{ rec = null; $('micBtn').textContent = '🎤 Speak'; $('micBtn').classList.remove('rec'); };
+  rec.onerror = e=>{ $('empty')?.remove(); add($('log'), 'Voice input failed: ' + e.error, 'err'); };
+  $('micBtn').textContent = '⏹ Listening…'; $('micBtn').classList.add('rec');
+  rec.start();
+};
+</script>
+</body>
+</html>
