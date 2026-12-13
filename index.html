@@ -292,3 +292,767 @@ nav{
 
 .ai-bot{position:fixed;right:25px;bottom:25px;width:160px;height:160px;border-radius:50%;overflow:hidden;cursor:pointer;z-index:99999;box-shadow:0 10px 30px rgba(0,0,0,0.35);border:2px solid rgba(255,255,255,0.3);}
 .ai-bot video{width:100%;height:100%;object-fit:cover;}
+
+  /* ── MOBILE RESPONSIVE ── */
+@media (max-width:768px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hero,.about-tabs,.who,.features,.testimonial,.how-it-works,.footer-top-bar,.footer-very-bottom{padding-left:20px;padding-right:20px;}
+  .hero-mission{display:none;}
+  .who{flex-direction:column !important;gap:24px !important;}
+  .who-left img{max-width:100% !important;}
+  .stats-row{grid-template-columns:1fr;margin:0 20px;}
+  .feat-grid{grid-template-columns:1fr;}
+  .how-grid{grid-template-columns:1fr;}
+  .footer-main-content{grid-template-columns:1fr;}
+  .hero h1{font-size:28px;}
+  .ai-bot{width:100px;height:100px;right:14px;bottom:14px;}
+}
+
+/* ═══════════ POLISH + AI CHARACTERS (added) ═══════════ */
+:focus-visible{outline:2px solid #4ac9e2;outline-offset:3px;}
+::selection{background:rgba(74,201,226,.35);}
+.hc-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1001;background:linear-gradient(90deg,#4ac9e2,#2f6bff);transform:scaleX(0);transform-origin:left;pointer-events:none;}
+
+/* hero */
+.hero-bg::after{background:linear-gradient(100deg,rgba(6,14,22,.84) 0%,rgba(6,14,22,.5) 46%,rgba(6,14,22,.62) 100%);}
+.hero h1{text-shadow:0 8px 40px rgba(0,0,0,.35);}
+.hero-badge{border-radius:99px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+.hero-cta{position:relative;overflow:hidden;box-shadow:0 12px 30px -8px rgba(74,201,226,.7);}
+.hero-cta>span{position:relative;z-index:1;}
+.hero-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:hcSheen 4.5s ease-in-out infinite;pointer-events:none;}
+@keyframes hcSheen{60%,100%{transform:translateX(120%);}}
+.hero-content{max-width:660px;}
+.hero-mission{border-radius:20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);bottom:140px;}
+
+/* sections */
+.about-tabs{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,255,255,.88);}
+.who-right h2{letter-spacing:-.02em;}
+.how-step{border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff,#f6fafb);box-shadow:0 1px 2px rgba(8,34,46,.04),0 14px 30px -18px rgba(8,34,46,.22);}
+.how-step::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#4ac9e2,#2f6bff);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.how-step:hover::before{transform:scaleX(1);}
+.how-step:hover{box-shadow:0 26px 44px -20px rgba(8,34,46,.38);}
+.how-num{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#4ac9e2,#2f6bff);color:#fff;display:grid;place-items:center;box-shadow:0 8px 16px -6px rgba(47,107,255,.55);}
+.stats-row{border-radius:24px;box-shadow:0 30px 60px -28px rgba(8,34,46,.45);}
+.features{background:radial-gradient(900px 420px at 88% -10%,rgba(74,201,226,.16),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(47,107,255,.14),transparent 60%),#0e1a22;}
+.feat-item{padding:26px;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  transition:opacity 1s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s,box-shadow .25s;}
+.feat-item:hover{transform:translateY(-4px);border-color:rgba(74,201,226,.45);background:linear-gradient(180deg,rgba(74,201,226,.10),rgba(255,255,255,.02));box-shadow:0 26px 44px -24px rgba(74,201,226,.55);}
+.testimonial blockquote{padding-left:28px;border-left:4px solid #4ac9e2;border-image:linear-gradient(180deg,#4ac9e2,#2f6bff) 1;}
+.footer-top-bar{background:radial-gradient(800px 320px at 92% 0,rgba(74,201,226,.2),transparent 60%),#08222e;}
+
+/* ── Dr. Care + Robo ── */
+.hc-scene{position:absolute;left:48px;top:80px;z-index:2;animation:hcInL 1.2s ease .5s both;transform-origin:top left;}
+@keyframes hcInL{from{opacity:0;transform:translateX(-40px);}to{opacity:1;transform:none;}}
+.hc-card{position:relative;width:150px;display:flex;flex-direction:column;align-items:center;}
+.hc-fig{width:122px;height:auto;overflow:visible;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));animation:hcHover 4.5s ease-in-out infinite;cursor:pointer;}
+.hc-card+.hc-card .hc-fig{animation-delay:-2s;}
+@keyframes hcHover{50%{transform:translateY(-7px);}}
+.hc-say{position:absolute;left:calc(100% - 4px);top:6px;width:212px;padding:10px 12px;border-radius:4px 16px 16px 16px;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.24);
+  color:#fff;font:600 12px/1.45 'Inter',sans-serif;text-align:left;transform-origin:left top;animation:hcPop .6s .9s cubic-bezier(.3,1.5,.5,1) backwards;}
+.hc-say::before{content:"";position:absolute;right:100%;top:10px;border:6px solid transparent;border-right-color:rgba(255,255,255,.24);}
+@keyframes hcPop{from{opacity:0;transform:scale(.6) translateX(-10px);}}
+.hc-listen{margin-left:8px;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;font-size:12px;line-height:26px;vertical-align:middle;transition:background .15s,transform .15s;}
+.hc-listen:hover{background:rgba(255,255,255,.38);transform:scale(1.08);}
+.hc-pills{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.hc-pills span{flex-basis:100%;text-align:center;font:600 10.5px 'Inter',sans-serif;color:rgba(255,255,255,.8);}
+.hc-pills a{background:#e23c3c;color:#fff;text-decoration:none;font:700 11.5px 'Inter',sans-serif;padding:5px 10px;border-radius:99px;box-shadow:0 6px 14px -6px rgba(226,60,60,.8);transition:transform .15s;}
+.hc-pills a:hover{transform:translateY(-1px);}
+.hc-langs{position:absolute;top:76px;right:48px;z-index:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 480px);animation:missionIn 1.2s ease .7s both;}
+.hc-langs i{font-style:normal;font-size:15px;margin-right:2px;}
+.hc-langs button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:600 12.5px 'Inter',sans-serif;padding:7px 13px;border-radius:99px;cursor:pointer;transition:background .2s,transform .15s,color .2s;}
+.hc-langs button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px);}
+.hc-langs button[aria-pressed="true"]{background:#4ac9e2;border-color:#4ac9e2;color:#08222e;}
+.hc-name{margin-top:8px;font:700 11px 'Inter',sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:99px;padding:4px 11px;white-space:nowrap;}
+.hc-mini{position:absolute;left:-54px;bottom:96px;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));animation:hcFly 8s ease-in-out infinite;}
+@keyframes hcFly{0%,100%{transform:translate(0,0) rotate(-6deg);}50%{transform:translate(14px,-14px) rotate(6deg);}}
+/* not scoped under .hc-mini: the drone lives in a <symbol>, outside that element */
+.hc-dbody{fill:#0e1a22;stroke:#4ac9e2;stroke-width:2.5;}
+.hc-lens{fill:#05101a;}
+.hc-dot{fill:#5ff0ff;transform-box:fill-box;transform-origin:center;animation:hcBlink 4s infinite;}
+.hc-rot{stroke:#6b93ff;stroke-width:3;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:hcRotor .25s linear infinite;}
+@keyframes hcRotor{50%{transform:scaleX(.25);}}
+
+/* doctor */
+.hc-skin{fill:#f2c7a3;}.hc-neck{fill:#e2b48f;}.hc-hair{fill:#2b2118;}
+.hc-coat{fill:#fff;stroke:#cfe0ea;stroke-width:2;stroke-linejoin:round;}
+.hc-scrub{fill:#4ac9e2;}
+.hc-glass{fill:none;stroke:#2b2118;stroke-width:2;}
+.hc-deye{fill:#2b2118;transform-box:fill-box;transform-origin:center;animation:hcBlink 5.5s infinite;}
+.hc-dmouth{fill:none;stroke:#a5523a;stroke-width:2.4;stroke-linecap:round;transform-box:fill-box;transform-origin:center;}
+.hc-tube{fill:none;stroke:#51616e;stroke-width:3;stroke-linecap:round;}
+.hc-chest{fill:#4ac9e2;stroke:#51616e;stroke-width:2.5;}
+.hc-badge{fill:#fff;stroke:#4ac9e2;stroke-width:1.5;}
+.hc-plus{fill:none;stroke:#4ac9e2;stroke-width:1.8;stroke-linecap:round;}
+.hc-dwave{transform-box:fill-box;transform-origin:50% 6%;animation:hcWave 3s 1s ease-in-out infinite;}
+.hc-clip{transform-box:fill-box;transform-origin:center;animation:hcBob 3s ease-in-out infinite;}
+@keyframes hcBob{50%{transform:translateY(-3px) rotate(-2deg);}}
+#hc-dochead{transform-box:fill-box;transform-origin:50% 100%;transition:transform .4s;}
+#hc-deyes,#hc-eyes{transition:transform .12s ease-out;}
+.hc-fig[data-s="think"] #hc-dochead{transform:rotate(-6deg);}
+.hc-fig[data-s="think"] #hc-deyes{transform:translate(2px,-3px)!important;}
+.hc-fig[data-s="talk"] .hc-dmouth,.hc-fig[data-s="talk"] .hc-mouth{animation:hcTalk .3s ease-in-out infinite alternate;}
+
+/* robot */
+.hc-shell{fill:#0e1a22;stroke:#4ac9e2;stroke-width:2.5;}
+.hc-ear,.hc-arm{fill:#4ac9e2;}
+.hc-visor{fill:#05101a;}
+.hc-eye{fill:#5ff0ff;transform-box:fill-box;transform-origin:center;animation:hcBlink 5s infinite;}
+@keyframes hcBlink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.1);}}
+.hc-mouth{fill:none;stroke:#5ff0ff;stroke-width:2.5;stroke-linecap:round;transform-box:fill-box;transform-origin:center;}
+.hc-ant{fill:#6b93ff;transform-box:fill-box;transform-origin:center;animation:hcGlow 2s ease-in-out infinite;}
+@keyframes hcGlow{50%{filter:drop-shadow(0 0 6px #6b93ff);transform:scale(1.25);}}
+.hc-pulse{fill:none;stroke:url(#hc-grad);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;animation:hcEcg 2.2s linear infinite;}
+@keyframes hcEcg{from{stroke-dashoffset:80;}to{stroke-dashoffset:-80;}}
+.hc-wave{transform-box:fill-box;transform-origin:50% 8%;animation:hcWave 2.4s ease-in-out infinite;}
+@keyframes hcWave{0%,60%,100%{transform:rotate(0);}70%{transform:rotate(-28deg);}80%{transform:rotate(8deg);}90%{transform:rotate(-24deg);}}
+@keyframes hcTalk{from{transform:scaleY(.4);}to{transform:scaleY(1.9);}}
+.hc-fig[data-s="think"] .hc-ant{animation-duration:.5s;}
+.hc-fig[data-s="think"] #hc-eyes{transform:translate(3px,-4px)!important;}
+
+/* emergency button icon: animated siren instead of the watermarked video */
+.emg-icon-wrap{position:relative;overflow:visible!important;border:0!important;background:#fff;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.28);}
+.emg-icon-wrap::before,.emg-icon-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:hcRing 2s ease-out infinite;pointer-events:none;}
+.emg-icon-wrap::after{animation-delay:1s;}
+@keyframes hcRing{from{transform:scale(1);opacity:.85;}to{transform:scale(1.7);opacity:0;}}
+.emg-icon-wrap svg{width:23px;height:23px;overflow:visible;position:relative;z-index:1;}
+.hc-siren-dome{fill:#e23c3c;animation:hcDome 1s ease-in-out infinite alternate;}
+@keyframes hcDome{from{fill:#e23c3c;}to{fill:#ff6b6b;}}
+.hc-ray{stroke:#e23c3c;stroke-width:1.9;stroke-linecap:round;animation:hcRay 1s ease-in-out infinite alternate;}
+.hc-ray.b{animation-delay:.5s;}
+@keyframes hcRay{from{opacity:.25;}to{opacity:1;}}
+.nav-emergency-btn:hover .emg-icon-wrap svg{animation:hcShake .5s ease-in-out;}
+@keyframes hcShake{25%{transform:rotate(-10deg);}75%{transform:rotate(10deg);}}
+
+/* floating helper (replaces the watermarked video bot) */
+.hc-fab{position:fixed;right:22px;bottom:22px;z-index:99998;width:96px;height:106px;display:block;cursor:pointer;text-decoration:none;}
+.hc-fab svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));animation:hcHover 3.6s ease-in-out infinite;transition:transform .2s;}
+.hc-fab:hover svg{scale:1.08;}
+.hc-fab .hc-tip{position:absolute;right:100%;top:10px;margin-right:6px;white-space:nowrap;background:#08222e;color:#fff;font:600 12px 'Inter',sans-serif;padding:9px 13px;border-radius:12px 12px 4px 12px;border:1px solid rgba(74,201,226,.45);box-shadow:0 12px 28px -10px rgba(0,0,0,.5);opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s;pointer-events:none;}
+.hc-fab:hover .hc-tip,.hc-fab:focus-visible .hc-tip,.hc-fab.hc-show .hc-tip{opacity:1;transform:none;}
+
+@media (min-width:901px) and (max-height:780px){.hc-scene{scale:.72;}}
+@media (min-width:901px) and (max-height:780px){.hc-pills{position:absolute;left:calc(100% - 4px);top:80px;width:212px;margin:0;justify-content:flex-start;}.hc-pills span{flex-basis:auto;}}
+@media (min-width:901px) and (max-height:600px){.hc-pills{display:none;}}
+@media (max-width:900px){.hc-scene{left:12px;top:70px;scale:.62;}.hc-say,.hc-langs{display:none;}}
+@media (max-width:768px){.hc-fab{width:74px;height:82px;right:12px;bottom:12px;}.hc-fab .hc-tip{display:none;}.hero{padding-bottom:100px;}.hero-content{max-width:none;}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <div class="logo">
+      <span class="logo-text">Health-E Care</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/" data-i18n="nav_home">Home</a></li>
+      <li><a href="/triage" data-i18n="nav_triage">Check Symptoms</a></li>
+      <li><a href="/scheme-checker" data-i18n="nav_scheme">Government Schemes</a></li>
+      <li><a href="/government-activities" data-i18n="nav_govt">Health Camps</a></li>
+      <li><a href="/about" data-i18n="nav_about">About</a></li>
+    </ul>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <select class="lang-select" id="langSelect">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+      <option value="mr">मराठी</option>
+      <option value="bn">বাংলা</option>
+      <option value="ta">தமிழ்</option>
+      <option value="te">తెలుగు</option>
+      <option value="gu">ગુજરાતી</option>
+      <option value="pa">ਪੰਜਾਬੀ</option>
+    </select>
+    <div style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,80,80,0.5);display:none;">
+      <video class="logo-icon" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;">
+        <source src="https://cdnl.iconscout.com/lottie/premium/preview-watermark/medical-character-showing-heart-pain-animation-gif-download-13516647.mp4" type="video/mp4">
+      </video>
+    </div>
+    <button class="nav-login nav-emergency-btn" onclick="window.location.href='/emg'">
+      <span class="emg-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path class="hc-ray" d="M12 2.2v2.3"/><path class="hc-ray b" d="M4.4 5.6l1.7 1.6"/><path class="hc-ray b" d="M19.6 5.6l-1.7 1.6"/>
+          <path class="hc-siren-dome" d="M6.5 17.5v-4.2a5.5 5.5 0 0 1 11 0v4.2z"/>
+          <path d="M9.3 13.6a2.8 2.8 0 0 1 2.2-2.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+          <rect x="4.5" y="17.5" width="15" height="3.4" rx="1.7" fill="#b71c1c"/>
+        </svg>
+      </span>
+      <span data-i18n="nav_emergency">Emergency</span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=1200&q=80">
+      <source src="https://cdnl.iconscout.com/lottie/premium/preview-watermark/doctor-team-doing-surgery-in-hospital-room-animation-gif-download-10967367.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-rays"></div>
+  <div class="hero-wave"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span> <span data-i18n="hero_badge">AI Rural Healthcare Triage</span></div>
+    <h1 data-i18n-html="hero_title">Know When to <span class="shimmer-word">Seek Help</span><br>in Seconds, Not Hours.</h1>
+    <p class="hero-desc" data-i18n="hero_desc">Describe your symptoms in your own language and get an instant, reliable guide to how urgent your situation is — so you know whether to rest at home, visit a clinic, or head to the hospital.</p>
+    <a href="/triage" class="hero-cta"><span data-i18n="hero_cta">Check My Symptoms</span><span class="cta-arrow">→</span></a>
+    <p style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:14px;max-width:360px;line-height:1.6;" data-i18n="hero_disclaimer">
+      This tool offers preliminary guidance only and is not a medical diagnosis. Always consult a qualified doctor for serious or worsening symptoms.
+    </p>
+  </div>
+  <!-- Dr. Care + Robo (original SVG characters, AI guides) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="hc-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4ac9e2"/><stop offset="1" stop-color="#6b93ff"/></linearGradient>
+    </defs>
+  </svg>
+  <div class="hc-scene" role="group" aria-label="Dr. Care, your AI health guide">
+    <div class="hc-card">
+      <div class="hc-say" id="hc-say-d"><span id="hc-say-t">Hi! I'm Dr. Care. Tell me your symptoms 🩺</span><button class="hc-listen" id="hc-listen" type="button" aria-label="Listen to Dr. Care" title="Listen" hidden>🔊</button></div>
+      <svg class="hc-fig" id="hc-doc" data-s="idle" viewBox="0 0 120 150" role="img" aria-label="Dr. Care, an AI doctor guide">
+        <rect class="hc-neck" x="53" y="68" width="14" height="20" rx="5"/>
+        <path class="hc-coat" d="M26 150V104Q26 82 48 80H72Q94 82 94 104V150Z"/>
+        <path class="hc-scrub" d="M50 80L60 100L70 80Z"/>
+        <path class="hc-coat" d="M48 80L58 104L46 112L38 90Z"/><path class="hc-coat" d="M72 80L62 104L74 112L82 90Z"/>
+        <path class="hc-tube" d="M47 84C42 108 54 120 60 118C66 120 78 108 73 84"/>
+        <circle class="hc-chest" cx="60" cy="120" r="4.5"/>
+        <rect class="hc-badge" x="74" y="120" width="14" height="10" rx="2"/><path class="hc-plus" d="M81 122v6M78 125h6"/>
+        <g id="hc-dochead">
+          <circle class="hc-skin" cx="35" cy="50" r="5"/><circle class="hc-skin" cx="85" cy="50" r="5"/>
+          <circle class="hc-skin" cx="60" cy="48" r="25"/>
+          <path class="hc-hair" d="M34 46C32 22 52 16 62 18C80 18 90 32 86 46C80 36 70 32 58 33C46 33 38 38 34 46Z"/>
+          <circle cx="45" cy="58" r="4.5" fill="#f5a6a0" opacity=".55"/><circle cx="75" cy="58" r="4.5" fill="#f5a6a0" opacity=".55"/>
+          <circle class="hc-glass" cx="50" cy="50" r="8.5"/><circle class="hc-glass" cx="70" cy="50" r="8.5"/><path class="hc-glass" d="M58.5 50h3"/>
+          <g id="hc-deyes"><circle class="hc-deye" cx="50" cy="50" r="2.8"/><circle class="hc-deye" cx="70" cy="50" r="2.8"/></g>
+          <path class="hc-dmouth" d="M52 60Q60 67 68 60"/>
+        </g>
+        <g class="hc-dwave"><rect class="hc-coat" x="92" y="86" width="13" height="32" rx="6.5"/><circle class="hc-skin" cx="98.5" cy="121" r="6.5"/></g>
+        <rect class="hc-coat" x="16" y="90" width="13" height="30" rx="6.5"/>
+        <g class="hc-clip"><rect x="2" y="100" width="30" height="38" rx="5" fill="#fff" stroke="#4ac9e2" stroke-width="2"/><rect x="10" y="96" width="14" height="6" rx="2" fill="#4ac9e2"/><path d="M8 112h18M8 120h18M8 128h11" stroke="#cfe0ea" stroke-width="2" stroke-linecap="round"/><circle class="hc-skin" cx="22" cy="126" r="5.5"/></g>
+      </svg>
+      <div class="hc-name">Dr. Care · AI guide</div>
+      <div class="hc-pills"><span>Emergency? Call</span><a href="tel:108" aria-label="Call ambulance 108">🚑 108</a><a href="tel:112" aria-label="Call emergency 112">🆘 112</a></div>
+    </div>
+  </div>
+  <!-- <div class="hc-langs" role="group" aria-label="Choose language">
+    <i aria-hidden="true">🌐</i>
+    <button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="mr">मराठी</button><button type="button" data-lang="bn">বাংলা</button>
+    <button type="button" data-lang="ta">தமிழ்</button><button type="button" data-lang="te">తెలుగు</button><button type="button" data-lang="gu">ગુજરાતી</button><button type="button" data-lang="pa">ਪੰਜਾਬੀ</button>
+  </div> -->
+  <div class="hero-mission">
+    <div class="mission-title"><span class="mission-dot"></span><span data-i18n="mission_title">Our Mission</span></div>
+    <p class="mission-text" data-i18n="mission_text">To close the gap between rural communities and timely medical guidance, cutting unnecessary travel and easing pressure on overloaded hospitals.</p>
+    <a href="/about" class="mission-link"><span data-i18n="mission_link">Learn More →</span></a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-hint-arrow">↓</div>
+  </div>
+</section>
+
+<div class="doc-marquee-wrap">
+  <div class="doc-marquee-label"><span class="live-dot"></span> Doctors Online Now</div>
+  <div class="doc-marquee-track">
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=AnjaliSharma&backgroundColor=eef6f8" alt="Dr. Anjali Sharma">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Anjali Sharma</div>
+        <div class="mini-doc-spec">General Physician</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Anjali Sharma','General Physician','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Anjali Sharma','General Physician','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RohanPatel&backgroundColor=eef6f8" alt="Dr. Rohan Patel">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Rohan Patel</div>
+        <div class="mini-doc-spec">Pediatrician</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Rohan Patel','Pediatrician','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Rohan Patel','Pediatrician','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaKulkarni&backgroundColor=eef6f8" alt="Dr. Priya Kulkarni">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Priya Kulkarni</div>
+        <div class="mini-doc-spec">Gynecologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Priya Kulkarni','Gynecologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Priya Kulkarni','Gynecologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SureshGupta&backgroundColor=eef6f8" alt="Dr. Suresh Gupta">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Suresh Gupta</div>
+        <div class="mini-doc-spec">Cardiologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Suresh Gupta','Cardiologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Suresh Gupta','Cardiologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=KavitaReddy&backgroundColor=eef6f8" alt="Dr. Kavita Reddy">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Kavita Reddy</div>
+        <div class="mini-doc-spec">Dermatologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Kavita Reddy','Dermatologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Kavita Reddy','Dermatologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=AmitJoshi&backgroundColor=eef6f8" alt="Dr. Amit Joshi">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Amit Joshi</div>
+        <div class="mini-doc-spec">Orthopedic</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Amit Joshi','Orthopedic','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Amit Joshi','Orthopedic','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=NehaNair&backgroundColor=eef6f8" alt="Dr. Neha Nair">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Neha Nair</div>
+        <div class="mini-doc-spec">ENT Specialist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Neha Nair','ENT Specialist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Neha Nair','ENT Specialist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=VikramIyer&backgroundColor=eef6f8" alt="Dr. Vikram Iyer">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Vikram Iyer</div>
+        <div class="mini-doc-spec">Psychiatrist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Vikram Iyer','Psychiatrist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Vikram Iyer','Psychiatrist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SunitaSingh&backgroundColor=eef6f8" alt="Dr. Sunita Singh">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Sunita Singh</div>
+        <div class="mini-doc-spec">Dentist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Sunita Singh','Dentist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Sunita Singh','Dentist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RajeshDeshmukh&backgroundColor=eef6f8" alt="Dr. Rajesh Deshmukh">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Rajesh Deshmukh</div>
+        <div class="mini-doc-spec">Ophthalmologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Rajesh Deshmukh','Ophthalmologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Rajesh Deshmukh','Ophthalmologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=MeeraVerma&backgroundColor=eef6f8" alt="Dr. Meera Verma">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Meera Verma</div>
+        <div class="mini-doc-spec">General Physician</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Meera Verma','General Physician','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Meera Verma','General Physician','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=ArjunChavan&backgroundColor=eef6f8" alt="Dr. Arjun Chavan">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Arjun Chavan</div>
+        <div class="mini-doc-spec">Pediatrician</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Arjun Chavan','Pediatrician','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Arjun Chavan','Pediatrician','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=PoojaMehta&backgroundColor=eef6f8" alt="Dr. Pooja Mehta">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Pooja Mehta</div>
+        <div class="mini-doc-spec">Gynecologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Pooja Mehta','Gynecologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Pooja Mehta','Gynecologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SanjayRao&backgroundColor=eef6f8" alt="Dr. Sanjay Rao">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Sanjay Rao</div>
+        <div class="mini-doc-spec">Cardiologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Sanjay Rao','Cardiologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Sanjay Rao','Cardiologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=DivyaBhosale&backgroundColor=eef6f8" alt="Dr. Divya Bhosale">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Divya Bhosale</div>
+        <div class="mini-doc-spec">Dermatologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Divya Bhosale','Dermatologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Divya Bhosale','Dermatologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=ManojKapoor&backgroundColor=eef6f8" alt="Dr. Manoj Kapoor">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Manoj Kapoor</div>
+        <div class="mini-doc-spec">Orthopedic</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Manoj Kapoor','Orthopedic','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Manoj Kapoor','Orthopedic','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=ShreyaPillai&backgroundColor=eef6f8" alt="Dr. Shreya Pillai">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Shreya Pillai</div>
+        <div class="mini-doc-spec">ENT Specialist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Shreya Pillai','ENT Specialist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Shreya Pillai','ENT Specialist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RaviShetty&backgroundColor=eef6f8" alt="Dr. Ravi Shetty">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Ravi Shetty</div>
+        <div class="mini-doc-spec">Psychiatrist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Ravi Shetty','Psychiatrist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Ravi Shetty','Psychiatrist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=AnitaKumar&backgroundColor=eef6f8" alt="Dr. Anita Kumar">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Anita Kumar</div>
+        <div class="mini-doc-spec">Dentist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Anita Kumar','Dentist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Anita Kumar','Dentist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=DeepakMore&backgroundColor=eef6f8" alt="Dr. Deepak More">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Deepak More</div>
+        <div class="mini-doc-spec">Ophthalmologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Deepak More','Ophthalmologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Deepak More','Ophthalmologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=KiranNaik&backgroundColor=eef6f8" alt="Dr. Kiran Naik">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Kiran Naik</div>
+        <div class="mini-doc-spec">General Physician</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Kiran Naik','General Physician','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Kiran Naik','General Physician','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=AshokBansal&backgroundColor=eef6f8" alt="Dr. Ashok Bansal">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Ashok Bansal</div>
+        <div class="mini-doc-spec">Pediatrician</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Ashok Bansal','Pediatrician','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Ashok Bansal','Pediatrician','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RekhaPawar&backgroundColor=eef6f8" alt="Dr. Rekha Pawar">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Rekha Pawar</div>
+        <div class="mini-doc-spec">Gynecologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Rekha Pawar','Gynecologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Rekha Pawar','Gynecologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=NikhilChatterjee&backgroundColor=eef6f8" alt="Dr. Nikhil Chatterjee">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Nikhil Chatterjee</div>
+        <div class="mini-doc-spec">Cardiologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Nikhil Chatterjee','Cardiologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Nikhil Chatterjee','Cardiologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SwatiAgarwal&backgroundColor=eef6f8" alt="Dr. Swati Agarwal">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Swati Agarwal</div>
+        <div class="mini-doc-spec">Dermatologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Swati Agarwal','Dermatologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Swati Agarwal','Dermatologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=AnjaliSharma&backgroundColor=eef6f8" alt="Dr. Anjali Sharma">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Anjali Sharma</div>
+        <div class="mini-doc-spec">General Physician</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Anjali Sharma','General Physician','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Anjali Sharma','General Physician','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RohanPatel&backgroundColor=eef6f8" alt="Dr. Rohan Patel">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Rohan Patel</div>
+        <div class="mini-doc-spec">Pediatrician</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Rohan Patel','Pediatrician','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Rohan Patel','Pediatrician','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaKulkarni&backgroundColor=eef6f8" alt="Dr. Priya Kulkarni">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Priya Kulkarni</div>
+        <div class="mini-doc-spec">Gynecologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Priya Kulkarni','Gynecologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Priya Kulkarni','Gynecologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SureshGupta&backgroundColor=eef6f8" alt="Dr. Suresh Gupta">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Suresh Gupta</div>
+        <div class="mini-doc-spec">Cardiologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Suresh Gupta','Cardiologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Suresh Gupta','Cardiologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=KavitaReddy&backgroundColor=eef6f8" alt="Dr. Kavita Reddy">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Kavita Reddy</div>
+        <div class="mini-doc-spec">Dermatologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Kavita Reddy','Dermatologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Kavita Reddy','Dermatologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=AmitJoshi&backgroundColor=eef6f8" alt="Dr. Amit Joshi">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Amit Joshi</div>
+        <div class="mini-doc-spec">Orthopedic</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Amit Joshi','Orthopedic','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Amit Joshi','Orthopedic','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=NehaNair&backgroundColor=eef6f8" alt="Dr. Neha Nair">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Neha Nair</div>
+        <div class="mini-doc-spec">ENT Specialist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Neha Nair','ENT Specialist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Neha Nair','ENT Specialist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=VikramIyer&backgroundColor=eef6f8" alt="Dr. Vikram Iyer">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Vikram Iyer</div>
+        <div class="mini-doc-spec">Psychiatrist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Vikram Iyer','Psychiatrist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Vikram Iyer','Psychiatrist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SunitaSingh&backgroundColor=eef6f8" alt="Dr. Sunita Singh">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Sunita Singh</div>
+        <div class="mini-doc-spec">Dentist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video"  onclick="startCall('Dr. Sunita Singh','Dentist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Sunita Singh','Dentist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RajeshDeshmukh&backgroundColor=eef6f8" alt="Dr. Rajesh Deshmukh">
+        <div class="mini-doc-status busy"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class="mini-doc-name">Dr. Rajesh Deshmukh</div>
+        <div class="mini-doc-spec">Ophthalmologist</div>
+      </div>
+      <div class="mini-doc-calls">
+        <button class="mini-call-btn video" disabled onclick="startCall('Dr. Rajesh Deshmukh','Ophthalmologist','video')" title="Video call">🎥</button>
+        <button class="mini-call-btn audio" onclick="startCall('Dr. Rajesh Deshmukh','Ophthalmologist','audio')" title="Audio call">📞</button>
+      </div>
+    </div>
+    <div class="mini-doc-card">
+      <div class="mini-doc-avatar-wrap">
+        <img class="mini-doc-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=MeeraVerma&backgroundColor=eef6f8" alt="Dr. Meera Verma">
+        <div class="mini-doc-status online"></div>
+      </div>
+      <div class="mini-doc-info">
+        <div class
