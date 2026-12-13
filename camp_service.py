@@ -242,3 +242,175 @@ def get_attended_beneficiaries(camp_id):
     ]
 
     return attended
+
+
+# --------------------------------------------------
+# ADDITIONAL CAMP UTILITY FUNCTIONS
+# --------------------------------------------------
+
+def get_total_camps():
+    """Return the total number of registered health camps."""
+
+    data = _load()
+    return len(data["camps"])
+
+
+def get_total_beneficiaries(camp_id):
+    """Calculate the total registered beneficiaries."""
+
+    camp = get_camp(camp_id)
+
+    if not camp:
+        return 0
+
+    return len(camp["beneficiaries"])
+
+
+def get_attendance_summary(camp_id):
+    """Generate a summary of camp attendance."""
+
+    camp = get_camp(camp_id)
+
+    if not camp:
+        return None
+
+    total = len(camp["beneficiaries"])
+
+    attended = sum(
+        1 for b in camp["beneficiaries"]
+        if b["checked_in"]
+    )
+
+    missed = total - attended
+
+    attendance_percentage = (
+        (attended / total) * 100 if total > 0 else 0
+    )
+
+    return {
+        "camp_id": camp_id,
+        "village": camp["village"],
+        "total_beneficiaries": total,
+        "attended": attended,
+        "missed": missed,
+        "attendance_percentage": round(
+            attendance_percentage, 2
+        )
+    }
+
+
+def search_beneficiary(camp_id, search_term):
+    """Search beneficiaries using their name or phone number."""
+
+    camp = get_camp(camp_id)
+
+    if not camp:
+        return []
+
+    search_term = str(search_term).lower().strip()
+
+    results = []
+
+    for beneficiary in camp["beneficiaries"]:
+
+        name_match = (
+            search_term in beneficiary["name"].lower()
+        )
+
+        phone_match = (
+            search_term in beneficiary["phone"]
+        )
+
+        if name_match or phone_match:
+            results.append(beneficiary)
+
+    return results
+
+
+def get_camps_by_date(target_date):
+    """Find health camps scheduled on a particular date."""
+
+    camps = list_camps()
+
+    matching_camps = [
+        camp for camp in camps
+        if camp["date"] == target_date
+    ]
+
+    return matching_camps
+
+
+def get_camps_by_asha(asha_name):
+    """Retrieve camps managed by a particular ASHA worker."""
+
+    data = _load()
+
+    matching_camps = [
+        camp for camp in data["camps"]
+        if asha_name.lower() in camp["asha_name"].lower()
+    ]
+
+    return matching_camps
+
+
+def delete_camp(camp_id):
+    """Delete a camp using its unique identifier."""
+
+    data = _load()
+
+    original_count = len(data["camps"])
+
+    data["camps"] = [
+        camp for camp in data["camps"]
+        if camp["id"] != camp_id
+    ]
+
+    # Check whether a camp was actually removed
+    if len(data["camps"]) == original_count:
+        return False
+
+    _save(data)
+
+    return True
+
+
+def get_camp_statistics():
+    """Generate overall statistics for all health camps."""
+
+    data = _load()
+    camps = data["camps"]
+
+    total_camps = len(camps)
+
+    total_beneficiaries = sum(
+        len(camp["beneficiaries"])
+        for camp in camps
+    )
+
+    total_attended = sum(
+        1
+        for camp in camps
+        for beneficiary in camp["beneficiaries"]
+        if beneficiary["checked_in"]
+    )
+
+    total_missed = total_beneficiaries - total_attended
+
+    return {
+        "total_camps": total_camps,
+        "total_beneficiaries": total_beneficiaries,
+        "total_attended": total_attended,
+        "total_missed": total_missed,
+        "overall_attendance": round(
+            (total_attended / total_beneficiaries) * 100,
+            2
+        ) if total_beneficiaries else 0
+    }
+print(neeraj)
+
+   total_attended = sum(
+        1
+        for camp in camps
+        for beneficiary in camp["beneficiaries"]
+        if beneficiary["checked_in"]
+    )
